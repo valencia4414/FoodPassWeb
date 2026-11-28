@@ -107,7 +107,7 @@
                                 @click="agregarAlCarrito(platilloHeroActual)"
                                 class="bg-fp-orange hover:bg-fp-bronze text-white px-6 py-2.5 rounded-xl font-semibold text-sm flex items-center gap-2 self-start transition-colors">
                                 <span class="material-symbols-outlined text-[18px]">add_shopping_cart</span>
-                                Seleccionar &nbsp; $<span x-text="Number(platilloHeroActual ? platilloHeroActual.precio : 0).toLocaleString('es-CO')"></span>
+                                Seleccionar
                             </button>
                         </div>
                         <div x-show="!platilloHeroActual" x-cloak class="relative h-full flex items-center justify-center p-8 text-center text-sm text-gray-500">
@@ -180,7 +180,7 @@
 
                             <!-- Tarea 12: Abrir modal al tocar la imagen -->
                             <div class="relative w-full h-40 rounded-2xl overflow-hidden mb-3 cursor-pointer"
-                                @click="abrirDetalle({ id: {{ $platillo->id }}, nombre: '{{ addslashes($platillo->nombre) }}', descripcion: '{{ addslashes($platillo->descripcion) }}', precio: {{ $platillo->precio }}, categoria: '{{ $platillo->categoria }}', ingredientes: '{{ addslashes($platillo->ingredientes ?? '') }}', imagen: '{{ $imgPath }}', disponible: {{ $platillo->disponible ? 'true' : 'false' }} })">
+                                @click="abrirDetalle({ id: {{ $platillo->id }}, nombre: '{{ addslashes($platillo->nombre) }}', descripcion: '{{ addslashes($platillo->descripcion) }}', categoria: '{{ $platillo->categoria }}', ingredientes: '{{ addslashes($platillo->ingredientes ?? '') }}', imagen: '{{ $imgPath }}', disponible: {{ $platillo->disponible ? 'true' : 'false' }} })">
 
                                 <img src="{{ $imgPath }}"
                                     alt="{{ $platillo->nombre }}" loading="lazy"
@@ -202,17 +202,14 @@
                             </div>
 
                             <div>
-                                <h3 @click="abrirDetalle({ id: {{ $platillo->id }}, nombre: '{{ addslashes($platillo->nombre) }}', descripcion: '{{ addslashes($platillo->descripcion) }}', precio: {{ $platillo->precio }}, categoria: '{{ $platillo->categoria }}', ingredientes: '{{ addslashes($platillo->ingredientes ?? '') }}', imagen: '{{ $imgPath }}', disponible: {{ $platillo->disponible ? 'true' : 'false' }} })"
+                                <h3 @click="abrirDetalle({ id: {{ $platillo->id }}, nombre: '{{ addslashes($platillo->nombre) }}', descripcion: '{{ addslashes($platillo->descripcion) }}', categoria: '{{ $platillo->categoria }}', ingredientes: '{{ addslashes($platillo->ingredientes ?? '') }}', imagen: '{{ $imgPath }}', disponible: {{ $platillo->disponible ? 'true' : 'false' }} })"
                                     class="font-bold text-fp-darkgreen mb-1 line-clamp-1 cursor-pointer hover:text-fp-orange transition-colors">
                                     {{ $platillo->nombre }}
                                 </h3>
                                 <p class="text-xs text-gray-500 mb-4 line-clamp-2">{{ $platillo->descripcion }}</p>
                             </div>
 
-                            <div class="flex items-center justify-between pt-2 border-t border-gray-50 mt-auto">
-                                <span
-                                    class="font-bold text-lg text-fp-orange">${{ number_format($platillo->precio, 0, ',', '.') }}</span>
-
+                            <div class="flex items-center justify-end pt-2 border-t border-gray-50 mt-auto">
                                 <!-- Tarea 13: Botón Seleccionar directo sin advertencias de sintaxis -->
                                 @if($platillo->disponible)
                                     <button
@@ -265,11 +262,7 @@
                             x-text="platilloSeleccionado.categoria"></span>
                     </div>
                     <div class="p-6">
-                        <div class="flex justify-between items-start mb-2">
-                            <h3 class="text-xl font-bold text-fp-darkgreen" x-text="platilloSeleccionado.nombre"></h3>
-                            <span class="text-xl font-bold text-fp-orange"
-                                x-text="'$' + Number(platilloSeleccionado.precio).toLocaleString('es-CO')"></span>
-                        </div>
+                        <h3 class="text-xl font-bold text-fp-darkgreen mb-2" x-text="platilloSeleccionado.nombre"></h3>
                         <p class="text-sm text-gray-600 mb-4" x-text="platilloSeleccionado.descripcion"></p>
 
                         <div class="mb-6 bg-fp-bg p-4 rounded-xl border border-gray-100">
@@ -329,8 +322,6 @@
                         <div class="flex items-center justify-between p-3 bg-fp-bg rounded-2xl border border-gray-100">
                             <div class="flex-1 pr-3">
                                 <h4 class="text-sm font-bold text-fp-darkgreen" x-text="item.nombre"></h4>
-                                <span class="text-xs font-semibold text-fp-orange"
-                                    x-text="'$' + Number(item.precio * item.cantidad).toLocaleString('es-CO')"></span>
                             </div>
 
                             <!-- Tarea 15: Botones (+ / -) para Ajustar Cantidades -->
@@ -345,19 +336,8 @@
                     </template>
                 </div>
 
-                <!-- Tarea 16: Total del Pedido en Tiempo Real -->
-                <div class="p-6 border-t border-gray-100 bg-white space-y-4">
-                    <div class="flex justify-between items-center text-sm font-medium text-gray-600">
-                        <span>Subtotal:</span>
-                        <span class="font-bold text-fp-darkgreen"
-                            x-text="'$' + totalPrecio.toLocaleString('es-CO')"></span>
-                    </div>
-                    <div
-                        class="flex justify-between items-center text-lg font-bold text-fp-darkgreen border-t border-gray-100 pt-2">
-                        <span>Total Pedido:</span>
-                        <span class="text-fp-orange" x-text="'$' + totalPrecio.toLocaleString('es-CO')"></span>
-                    </div>
-
+                <!-- Confirmación del Pedido -->
+                <div class="p-6 border-t border-gray-100 bg-white">
                     <button @click="abrirConfirmacion = true; abrirCarrito = false;" :disabled="carrito.length === 0"
                         :class="carrito.length === 0 ? 'bg-gray-300 cursor-not-allowed' : 'bg-fp-orange hover:bg-fp-bronze'"
                         class="w-full text-white font-bold py-3 rounded-xl transition-colors flex items-center justify-center gap-2">
@@ -383,15 +363,8 @@
                 <template x-for="item in carrito" :key="item.id">
                     <div class="flex justify-between text-xs">
                         <span x-text="item.cantidad + 'x ' + item.nombre" class="font-medium text-fp-darkgreen"></span>
-                        <span x-text="'$' + Number(item.precio * item.cantidad).toLocaleString('es-CO')"
-                            class="font-bold text-gray-700"></span>
                     </div>
                 </template>
-            </div>
-
-            <div class="flex justify-between items-center mb-6 text-base font-bold text-fp-darkgreen">
-                <span>Total del Pedido:</span>
-                <span class="text-xl text-fp-orange" x-text="'$' + totalPrecio.toLocaleString('es-CO')"></span>
             </div>
 
             <!-- Botones de Acción (Confirmar o Volver) -->
@@ -468,10 +441,6 @@
 
                 get totalItems() {
                     return this.carrito.reduce((sum, item) => sum + item.cantidad, 0);
-                },
-
-                get totalPrecio() {
-                    return this.carrito.reduce((sum, item) => sum + (item.precio * item.cantidad), 0);
                 },
 
                 procesarPedido() {
