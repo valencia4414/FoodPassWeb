@@ -2,7 +2,6 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Categoria;
 use App\Models\Platillo;
 use App\Models\Restaurante;
 use Illuminate\Http\Request;
@@ -17,28 +16,36 @@ class MenuDigitalController extends Controller
         // Restaurante principal (Cafetería SENA)
         $restaurante = Restaurante::first();
 
-        $categorias = Categoria::orderBy('nombre')->get();
-        $categoriaActiva = (string) $request->query('categoria', 'todos');
-
-        if ($categoriaActiva !== 'todos') {
-            $categoriaId = filter_var($categoriaActiva, FILTER_VALIDATE_INT);
-            $categoriaActiva = $categoriaId !== false && $categorias->contains('id', $categoriaId)
-                ? (string) $categoriaId
-                : 'todos';
+        $momentosPermitidos = ['desayuno', 'almuerzo', 'refrigerio'];
+        $momentoActivo = $request->query('momento', 'almuerzo');
+        if (! in_array($momentoActivo, $momentosPermitidos, true)) {
+            $momentoActivo = 'almuerzo';
         }
 
-        // Cargar platillos con su categoría
+        // Cargar todos los platillos para permitir cambiar de horario sin recargar.
         $platillos = Platillo::with('categoriaRelacion')
-            ->when($restaurante, fn($q) => $q->where('restaurante_id', $restaurante->id))
+            ->when($restaurante, fn ($q) => $q->where('restaurante_id', $restaurante->id))
             ->orderBy('nombre')
             ->get();
+
+        $conteoPlatillos = $platillos->countBy('momento')->all();
+
+        $platillosParaHero = $platillos->map(fn ($item) => [
+            'id' => $item->id,
+            'nombre' => $item->nombre,
+            'descripcion' => $item->descripcion,
+            'precio' => $item->precio,
+            'momento' => $item->momento,
+            'disponible' => $item->disponible,
+        ])->values();
 
         return view('men_digital_foodpass.menu_digital', compact(
             'usuario',
             'restaurante',
-            'categorias',
-            'categoriaActiva',
-            'platillos'
+            'platillos',
+            'platillosParaHero',
+            'momentoActivo',
+            'conteoPlatillos'
         ));
     }
 }

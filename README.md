@@ -58,4 +58,12 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 # FoodPass
+
+## Imágenes de platillos
+
+Después de configurar la aplicación en un entorno nuevo, crea el enlace público de almacenamiento para que las imágenes subidas sean visibles:
+
+```bash
+php artisan storage:link
+```
 # FoodPass

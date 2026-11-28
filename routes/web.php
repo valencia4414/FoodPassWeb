@@ -38,7 +38,7 @@ Route::middleware('guest')->group(function () {
 
     Route::post('/register', [RegisterController::class, 'register'])
         ->name('register.post');
-        
+
     // RF21 — Verificación OTP (MFA para admins)
     Route::get('/otp/verify', [OtpController::class, 'show'])
         ->name('otp.verify');
@@ -60,6 +60,7 @@ Route::middleware('guest')->group(function () {
         if (view()->exists('login_foodpass.forgot-password')) {
             return view('login_foodpass.forgot-password');
         }
+
         return view('auth.forgot-password');
     })->name('password.request');
 
@@ -194,7 +195,7 @@ Route::middleware('auth')->group(function () {
 
             // Consulta y edición de platillos del menú actual
             Route::resource('platillos', PlatilloController::class)
-                ->only(['index', 'edit', 'update']);
+                ->only(['index', 'create', 'store', 'edit', 'update']);
 
             // RF06 – Toggle disponibilidad
             Route::patch(

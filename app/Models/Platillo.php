@@ -4,21 +4,31 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Cache;
 
 class Platillo extends Model
 {
     use HasFactory;
 
+    protected static function booted(): void
+    {
+        static::saved(fn () => Cache::forget('menu_del_dia'));
+        static::deleted(fn () => Cache::forget('menu_del_dia'));
+    }
+
     protected $table = 'platillos';
 
     const CREATED_AT = 'creado_en';
+
     const UPDATED_AT = 'actualizado_en';
 
     protected $fillable = [
         'restaurante_id',
         'categoria_id',
+        'momento',
         'nombre',
         'descripcion',
+        'precio',
         'ingredientes',
         'imagen',
         'disponible',
@@ -26,9 +36,10 @@ class Platillo extends Model
     ];
 
     protected $casts = [
+        'precio' => 'decimal:2',
         'disponible' => 'boolean',
-        'stock'      => 'integer',
-        'creado_en'  => 'datetime',
+        'stock' => 'integer',
+        'creado_en' => 'datetime',
         'actualizado_en' => 'datetime',
     ];
 

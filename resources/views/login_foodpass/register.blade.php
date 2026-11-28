@@ -14,14 +14,14 @@
                     "on-tertiary-fixed": "#002203",
                     "on-tertiary": "#ffffff",
                     "surface-container-high": "#dcefc3",
-                    "surface": "#f0ffd8",
-                    "surface-container-low": "#e8facd",
+                    "surface": "#E8F7D4",
+                    "surface-container-low": "#EBF7D8",
                     "on-primary-container": "#5f2700",
                     "primary": "#9b4500",
                     "on-primary": "#ffffff",
-                    "surface-container": "#e2f4c8",
+                    "surface-container": "#DCF0C2",
                     "primary-fixed": "#ffdbc9",
-                    "background": "#f0ffd8",
+                    "background": "#E8F7D4",
                     "on-secondary-container": "#682800",
                     "on-background": "#121f05",
                     "tertiary-fixed-dim": "#73dd6d",
@@ -36,7 +36,7 @@
                     "on-error-container": "#93000a",
                     "inverse-on-surface": "#e5f7cb",
                     "surface-container-highest": "#d7e9bd",
-                    "inverse-surface": "#273517",
+                    "inverse-surface": "#283E16",
                     "surface-dim": "#cee0b5",
                     "secondary-fixed-dim": "#ffb693",
                     "on-secondary": "#ffffff",
@@ -47,7 +47,7 @@
                     "on-error": "#ffffff",
                     "on-primary-fixed-variant": "#763300",
                     "inverse-primary": "#ffb68e",
-                    "surface-bright": "#f0ffd8",
+                    "surface-bright": "#E8F7D4",
                     "secondary-container": "#fd8544",
                     "surface-tint": "#9b4500",
                     "on-surface-variant": "#574237",
@@ -86,44 +86,74 @@
         }
     </style>
 </head>
-<body class="bg-surface text-on-surface min-h-screen flex items-center justify-center p-6 relative overflow-y-auto">
+<body class="bg-white text-[#121f05] min-h-screen flex items-center justify-center p-4 py-10 relative overflow-y-auto">
 <!-- Background Decoration -->
-<div class="absolute inset-0 z-0 overflow-hidden pointer-events-none">
-<div class="absolute -top-24 -left-24 w-96 h-96 bg-surface-container-high rounded-full blur-3xl opacity-50"></div>
-<div class="absolute -bottom-24 -right-24 w-96 h-96 bg-primary-container/10 rounded-full blur-3xl opacity-40"></div>
+<div class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
+<div class="absolute -top-32 -right-32 w-80 h-80 bg-[#E8F7D4]/60 rounded-full blur-3xl"></div>
+<div class="absolute -bottom-32 -left-32 w-80 h-80 bg-[#F97F2D]/10 rounded-full blur-3xl"></div>
 </div>
 <!-- Main Content Container -->
 <main class="w-full max-w-md relative z-10">
 <!-- Register Card -->
-<div class="bg-surface-container-lowest rounded-[2rem] p-8 md:p-12 shadow-[0px_20px_40px_rgba(18,31,5,0.06)] border border-outline-variant/15">
-<!-- Logo Section -->
-<div class="flex flex-col items-center mb-8">
-<div class="w-16 h-16 bg-inverse-surface rounded-2xl flex items-center justify-center mb-4 shadow-xl">
-<span class="material-symbols-outlined text-primary-container text-4xl">restaurant_menu</span>
-</div>
-<h1 class="text-3xl font-extrabold tracking-tight text-on-surface font-headline">FoodPass</h1>
-<p class="text-on-surface-variant font-medium mt-1">Crear cuenta nueva</p>
+<div class="bg-white rounded-[2rem] p-8 sm:p-10 shadow-[0_12px_40px_rgba(40,62,22,0.08)] border border-[#E8F7D4]">
+<!-- Logo Section (estilo móvil) -->
+<div class="flex flex-col items-center mb-7">
+    <div class="mb-1.5">
+        <svg width="88" height="56" viewBox="0 0 80 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 4H68C70.2091 4 72 5.79086 72 8V22C69.2386 22 67 24.2386 67 27" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M8 22V8C8 5.79086 9.79086 4 12 4" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M8 22C10.7614 22 13 24.2386 13 27" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M13 27C13 29.7614 10.7614 32 8 32V44C8 46.2091 9.79086 48 12 48H68C70.2091 48 72 46.2091 72 44V32C69.2386 32 67 29.7614 67 27" stroke="#2F9B34" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="40" y1="11" x2="40" y2="15" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="31" y1="13" x2="33" y2="16.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="49" y1="13" x2="47" y2="16.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="24" y1="19" x2="27.5" y2="21.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="56" y1="19" x2="52.5" y2="21.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="21" y1="27" x2="25" y2="27" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="59" y1="27" x2="55" y2="27" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="31" x2="36" y2="19" stroke="#2F9B34" stroke-width="2" stroke-linecap="round"/>
+            <line x1="40" y1="31" x2="41.5" y2="18" stroke="#2F9B34" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="40" cy="31" r="1.5" fill="#2F9B34"/>
+        </svg>
+    </div>
+    <h1 class="font-headline font-extrabold text-[26px] tracking-tight leading-none">
+        <span class="text-[#F97F2D]">Food</span><span class="text-[#2F9B34]">Pass</span>
+    </h1>
+    <p class="text-[11px] font-bold text-[#283E16] tracking-wide mt-1">Gestión Alimentaria • Registro</p>
 </div>
 <!-- Register Form -->
 <form action="{{ route('register.post') }}" method="POST" class="space-y-5" id="register-form" novalidate>
 @csrf
 
-{{-- Errores de validación del servidor --}}
-@if ($errors->any())
+{{-- Errores generales; el rechazo del padrón se muestra en un modal --}}
+@if ($errors->any() && !session('rechazo_beneficiario'))
 <div class="px-4 py-3 bg-error-container text-on-error-container rounded-xl text-sm font-semibold flex items-center gap-2">
     <span class="material-symbols-outlined text-base">warning</span>
     <span>{{ $errors->first() }}</span>
 </div>
 @endif
 
+<!-- Cédula Field -->
+<div class="space-y-1.5">
+<label class="block font-bold text-[#283E16] ml-1 uppercase tracking-wider text-[10px]" for="cedula">Cédula de ciudadanía</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-[#5a7a3a] absolute left-3.5 pointer-events-none">badge</span>
+<input style="padding-left: 2.75rem;" class="w-full !pl-11 pr-4 py-3.5 bg-[#EBF7D8] border border-[#d5eac0] rounded-xl focus:border-[#F97F2D] focus:ring-2 focus:ring-[#F97F2D]/20 transition-all outline-none text-sm text-[#121f05] placeholder:text-[#7c9960]"
+       id="cedula" name="cedula" placeholder="Ej: 1144098312" value="{{ old('cedula') }}" inputmode="numeric" required type="text"/>
+</div>
+<p id="cedula-error" class="hidden text-xs text-error font-medium ml-1 mt-1 flex items-center gap-1">
+  <span class="material-symbols-outlined text-[16px]">error</span>
+  <span class="error-msg"></span>
+</p>
+<p class="text-[11px] text-[#5a7a3a] ml-1">Verificamos tu cédula en el padrón oficial de beneficiarios SENA.</p>
+</div>
+
 <!-- Name Field -->
 <div class="space-y-1.5">
-<label class="block text-sm font-semibold text-on-surface ml-1 font-label uppercase tracking-widest text-[10px]" for="name">Nombre completo</label>
-<div class="relative group">
-<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">person</span>
-</div>
-<input class="w-full pl-11 pr-4 py-4 bg-surface-container border-2 border-transparent rounded-xl focus:ring-2 focus:ring-tertiary transition-all outline-none text-on-surface placeholder:text-on-surface-variant/50 font-body"
+<label class="block font-bold text-[#283E16] ml-1 uppercase tracking-wider text-[10px]" for="name">Nombre completo</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-[#5a7a3a] absolute left-3.5 pointer-events-none">person</span>
+<input style="padding-left: 2.75rem;" class="w-full !pl-11 pr-4 py-3.5 bg-[#EBF7D8] border border-[#d5eac0] rounded-xl focus:border-[#F97F2D] focus:ring-2 focus:ring-[#F97F2D]/20 transition-all outline-none text-sm text-[#121f05] placeholder:text-[#7c9960]"
        id="name" name="name" placeholder="Tu nombre" value="{{ old('name') }}" required type="text"/>
 </div>
 <p id="name-error" class="hidden text-xs text-error font-medium ml-1 mt-1 flex items-center gap-1">
@@ -134,13 +164,11 @@
 
 <!-- Email Field -->
 <div class="space-y-1.5">
-<label class="block text-sm font-semibold text-on-surface ml-1 font-label uppercase tracking-widest text-[10px]" for="email">Correo electrónico</label>
-<div class="relative group">
-<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">mail</span>
-</div>
-<input class="w-full pl-11 pr-4 py-4 bg-surface-container border-2 border-transparent rounded-xl focus:ring-2 focus:ring-tertiary transition-all outline-none text-on-surface placeholder:text-on-surface-variant/50 font-body"
-       id="email" name="email" placeholder="name@example.com" value="{{ old('email') }}" required type="email"/>
+<label class="block font-bold text-[#283E16] ml-1 uppercase tracking-wider text-[10px]" for="email">Correo electrónico</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-[#5a7a3a] absolute left-3.5 pointer-events-none">mail</span>
+<input style="padding-left: 2.75rem;" class="w-full !pl-11 pr-4 py-3.5 bg-[#EBF7D8] border border-[#d5eac0] rounded-xl focus:border-[#F97F2D] focus:ring-2 focus:ring-[#F97F2D]/20 transition-all outline-none text-sm text-[#121f05] placeholder:text-[#7c9960]"
+       id="email" name="email" placeholder="nombre@sena.edu.co" value="{{ old('email') }}" required type="email"/>
 </div>
 <p id="email-error" class="hidden text-xs text-error font-medium ml-1 mt-1 flex items-center gap-1">
   <span class="material-symbols-outlined text-[16px]">error</span>
@@ -150,14 +178,12 @@
 
 <!-- Password Field -->
 <div class="space-y-1.5">
-<label class="block text-sm font-semibold text-on-surface ml-1 font-label uppercase tracking-widest text-[10px]" for="password">Contraseña</label>
-<div class="relative group">
-<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">lock</span>
-</div>
-<input class="w-full pl-11 pr-12 py-4 bg-surface-container border-2 border-transparent rounded-xl focus:ring-2 focus:ring-tertiary transition-all outline-none text-on-surface placeholder:text-on-surface-variant/50 font-body"
+<label class="block font-bold text-[#283E16] ml-1 uppercase tracking-wider text-[10px]" for="password">Contraseña</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-[#5a7a3a] absolute left-3.5 pointer-events-none">lock</span>
+<input style="padding-left: 2.75rem; padding-right: 2.75rem;" class="w-full !pl-11 !pr-11 py-3.5 bg-[#EBF7D8] border border-[#d5eac0] rounded-xl focus:border-[#F97F2D] focus:ring-2 focus:ring-[#F97F2D]/20 transition-all outline-none text-sm text-[#121f05] placeholder:text-[#7c9960]"
        id="password" name="password" placeholder="Mínimo 8 caracteres" required type="password"/>
-<button class="absolute inset-y-0 right-0 pr-4 flex items-center text-on-surface-variant hover:text-on-surface" type="button"
+<button class="absolute right-3.5 flex items-center text-[#5a7a3a] hover:text-[#283E16]" type="button"
         onclick="togglePassword('password', this)">
 <span class="material-symbols-outlined text-[20px]">visibility</span>
 </button>
@@ -170,14 +196,12 @@
 
 <!-- Confirm Password Field -->
 <div class="space-y-1.5">
-<label class="block text-sm font-semibold text-on-surface ml-1 font-label uppercase tracking-widest text-[10px]" for="password_confirmation">Confirmar contraseña</label>
-<div class="relative group">
-<div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-on-surface-variant">
-<span class="material-symbols-outlined text-[20px]">lock_reset</span>
-</div>
-<input class="w-full pl-11 pr-12 py-4 bg-surface-container border-2 border-transparent rounded-xl focus:ring-2 focus:ring-tertiary transition-all outline-none text-on-surface placeholder:text-on-surface-variant/50 font-body"
+<label class="block font-bold text-[#283E16] ml-1 uppercase tracking-wider text-[10px]" for="password_confirmation">Confirmar contraseña</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-[#5a7a3a] absolute left-3.5 pointer-events-none">lock_reset</span>
+<input style="padding-left: 2.75rem; padding-right: 2.75rem;" class="w-full !pl-11 !pr-11 py-3.5 bg-[#EBF7D8] border border-[#d5eac0] rounded-xl focus:border-[#F97F2D] focus:ring-2 focus:ring-[#F97F2D]/20 transition-all outline-none text-sm text-[#121f05] placeholder:text-[#7c9960]"
        id="password_confirmation" name="password_confirmation" placeholder="Repite tu contraseña" required type="password"/>
-<button class="absolute inset-y-0 right-0 pr-4 flex items-center text-on-surface-variant hover:text-on-surface" type="button"
+<button class="absolute right-3.5 flex items-center text-[#5a7a3a] hover:text-[#283E16]" type="button"
         onclick="togglePassword('password_confirmation', this)">
 <span class="material-symbols-outlined text-[20px]">visibility</span>
 </button>
@@ -189,30 +213,36 @@
 </div>
 
 <!-- Submit Button -->
-<button id="submit-btn" class="w-full bg-primary-container text-on-primary-container font-headline font-bold py-4 rounded-xl shadow-lg hover:scale-[1.02] active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:scale-100 disabled:pointer-events-none" type="submit" disabled>
-<span>Crear cuenta</span>
-<span class="material-symbols-outlined text-[20px]">person_add</span>
+<button id="submit-btn" class="w-full bg-[#F97F2D] hover:bg-[#e06d1f] text-white font-headline font-bold py-3.5 rounded-xl shadow-md shadow-[#F97F2D]/25 active:scale-[0.98] transition-all flex items-center justify-center gap-2 mt-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:pointer-events-none" type="submit" disabled>
+<span>Registrarse</span>
+<span class="material-symbols-outlined text-[20px]">arrow_forward</span>
 </button>
 </form>
 
 <!-- Footer Link -->
-<p class="text-center mt-8 text-on-surface-variant font-medium">
+<p class="text-center mt-6 text-xs text-[#5a7a3a] font-medium">
     ¿Ya tienes una cuenta?
-    <a class="text-primary font-bold hover:underline ml-1" href="{{ route('login') }}">Iniciar sesión</a>
+    <a class="text-[#F97F2D] font-bold hover:underline ml-1" href="{{ route('login') }}">Iniciar sesión</a>
 </p>
 </div>
-<!-- System Status Badges -->
-<div class="mt-8 flex justify-between items-center px-4">
-<div class="flex items-center gap-2">
-<span class="w-2 h-2 rounded-full bg-tertiary shadow-[0_0_8px_rgba(0,110,22,0.4)]"></span>
-<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">System Online</span>
-</div>
-<div class="flex items-center gap-3 opacity-40 hover:opacity-100 transition-opacity">
-<span class="material-symbols-outlined text-sm">verified_user</span>
-<span class="text-[10px] font-bold uppercase tracking-widest text-on-surface-variant">End-to-End Encrypted</span>
-</div>
-</div>
 </main>
+
+@if (session('rechazo_beneficiario'))
+<div id="beneficiary-rejection-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-4" role="dialog" aria-modal="true" aria-labelledby="beneficiary-rejection-title" aria-describedby="beneficiary-rejection-message">
+    <div class="w-full max-w-6xl rounded-[1.75rem] bg-white px-6 py-6 text-center shadow-2xl sm:px-10">
+        <span class="material-symbols-outlined text-4xl text-[#9b4500]" aria-hidden="true">do_not_disturb_on</span>
+        <h2 id="beneficiary-rejection-title" class="mt-2 font-headline text-base font-extrabold text-[#121f05]">
+            No haces parte del beneficio
+        </h2>
+        <p id="beneficiary-rejection-message" class="mt-2 text-xs leading-relaxed text-[#574237]">
+            Tu cédula no está registrada como beneficiario, por lo que no puedes acceder a la aplicación.
+        </p>
+        <button id="beneficiary-rejection-back" type="button" class="mt-5 w-full rounded-xl bg-gradient-to-r from-[#F97F2D] to-[#9b4500] py-3 text-sm font-bold text-[#121f05] transition-opacity hover:opacity-90">
+            Atrás
+        </button>
+    </div>
+</div>
+@endif
 
 <script>
 function togglePassword(fieldId, btn) {
@@ -227,6 +257,15 @@ function togglePassword(fieldId, btn) {
     }
 }
 
+const rejectionModal = document.getElementById('beneficiary-rejection-modal');
+const rejectionBackButton = document.getElementById('beneficiary-rejection-back');
+if (rejectionModal && rejectionBackButton) {
+    rejectionBackButton.addEventListener('click', () => {
+        rejectionModal.remove();
+        document.getElementById('cedula')?.focus();
+    });
+}
+
 document.addEventListener('DOMContentLoaded', () => {
     const form = document.getElementById('register-form');
     const submitBtn = document.getElementById('submit-btn');
@@ -234,6 +273,17 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!form || !submitBtn) return;
 
     const fields = {
+        cedula: {
+            input: document.getElementById('cedula'),
+            error: document.getElementById('cedula-error'),
+            touched: false,
+            validate: (val) => {
+                const cleaned = (val || '').replace(/[^0-9]/g, '');
+                if (!cleaned) return 'El número de cédula es obligatorio.';
+                if (cleaned.length < 5) return 'La cédula debe tener al menos 5 dígitos numéricos.';
+                return '';
+            }
+        },
         name: {
             input: document.getElementById('name'),
             error: document.getElementById('name-error'),
