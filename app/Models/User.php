@@ -23,7 +23,6 @@ class User extends Authenticatable
         'password',
         'password_hash',
         'documento',
-        'ficha',
         'activo',
         'remember_token',
     ];

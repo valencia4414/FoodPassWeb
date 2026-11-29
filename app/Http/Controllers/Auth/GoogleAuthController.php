@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Models\User;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Str;
 
@@ -31,13 +33,14 @@ class GoogleAuthController extends Controller
                 'scope'                 => 'openid email profile',
                 'access_type'           => 'offline',
                 'include_granted_scopes'=> 'true',
-                'prompt'                => 'select_account',
+                'prompt'                => 'select_account', // Obliga a Google a mostrar el selector de cuentas del navegador
                 'state'                 => $state,
             ]);
 
             return redirect("https://accounts.google.com/o/oauth2/v2/auth?" . $params);
         }
 
+        // Si aún no se han configurado GOOGLE_CLIENT_ID en .env, abrir el selector visual de cuenta de Google
         return redirect()->route('login', ['google_modal' => 1]);
     }
 
@@ -60,6 +63,7 @@ class GoogleAuthController extends Controller
             $clientSecret = config('services.google.client_secret');
             $redirectUri = config('services.google.redirect', url('/auth/google/callback'));
 
+            // Intercambiar código por token
             $tokenResponse = Http::asForm()->post('https://oauth2.googleapis.com/token', [
                 'code'          => $code,
                 'client_id'     => $clientId,
@@ -74,6 +78,7 @@ class GoogleAuthController extends Controller
 
             $accessToken = $tokenResponse->json('access_token');
 
+            // Obtener perfil del usuario desde Google UserInfo API
             $userResponse = Http::withToken($accessToken)->get('https://www.googleapis.com/oauth2/v3/userinfo');
 
             if ($userResponse->failed()) {
@@ -116,14 +121,14 @@ class GoogleAuthController extends Controller
     }
 
     /**
-     * Inicia sesión SOLO si el usuario ya existe. Bloquea creación automática
-     * para forzar el registro manual con cédula + ficha.
+     * Inicia sesión si el usuario ya existe, o lo registra automáticamente asignándole su rol.
      */
     protected function iniciarOSincronizarUsuario(string $email, string $name, Request $request)
     {
         $user = User::where('email', $email)->first();
 
         if ($user) {
+            // Usuario ya registrado: verificar si está activo
             if (!$user->activo) {
                 return redirect()->route('login')->with('error', 'Tu cuenta se encuentra inactiva. Contacta al administrador.');
             }
@@ -131,16 +136,34 @@ class GoogleAuthController extends Controller
             Auth::login($user);
             if ($request->hasSession()) {
                 $request->session()->regenerate();
+                return redirect()->intended(route('dashboard'))
+                    ->with('success', "¡Bienvenido, {$user->name}! Has iniciado sesión exitosamente con tu cuenta de Google ({$user->email}).");
             }
 
-            return redirect()->intended(route('dashboard'))
-                ->with('success', "¡Bienvenido, {$user->name}! Has iniciado sesión exitosamente con tu cuenta de Google ({$user->email}).");
+            return redirect()->intended(route('dashboard'));
         }
 
-        // Bloquear: cuenta no existe → debe registrarse primero con cédula + ficha
-        return redirect()->route('register')->with(
-            'error',
-            'Debes crear tu cuenta primero con tu cédula y ficha del curso. Una vez registrado, podrás iniciar sesión con Google.'
-        );
+        // Si el usuario no existe, crearlo y vincularlo en la base de datos
+        $nuevoUsuario = User::create([
+            'nombre'        => $name,
+            'email'         => $email,
+            'password_hash' => Hash::make(Str::random(32)),
+            'activo'        => 1,
+        ]);
+
+        // Asignar rol por defecto (4 = cliente / aprendiz)
+        DB::table('rol_usuario')->insert([
+            'usuario_id' => $nuevoUsuario->id,
+            'rol_id'     => 4,
+        ]);
+
+        Auth::login($nuevoUsuario);
+        if ($request->hasSession()) {
+            $request->session()->regenerate();
+            return redirect()->route('dashboard')
+                ->with('success', "¡Cuenta creada y vinculada exitosamente con Google ({$email})!");
+        }
+
+        return redirect()->route('dashboard');
     }
 }

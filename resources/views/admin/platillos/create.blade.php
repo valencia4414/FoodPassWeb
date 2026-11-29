@@ -10,10 +10,10 @@
             darkMode: "class"
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #E8F7D4; color: #121f05; }
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; color: #1E293B; }
         [x-cloak] { display: none !important; }
     </style>
 </head>
@@ -29,7 +29,7 @@
                 <a href="{{ route('admin.platillos.index') }}" class="p-1.5 rounded-xl text-gray-500 hover:text-black hover:bg-gray-100 transition-colors" title="Volver a Platillos del Día">
                     <span class="material-symbols-outlined text-[20px]">arrow_back</span>
                 </a>
-                <h1 class="text-base font-bold text-[#283E16]">Agregar Nuevo Platillo del Día</h1>
+                <h1 class="text-base font-bold text-[#283618]">Agregar Nuevo Platillo del Día</h1>
             </div>
         </header>
 
@@ -94,7 +94,7 @@
                                                name="imagen" 
                                                id="imagen" 
                                                accept="image/jpeg,image/png,image/webp,image/jpg"
-                                               class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#283E16] file:text-white hover:file:bg-black file:cursor-pointer cursor-pointer">
+                                               class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#283618] file:text-white hover:file:bg-black file:cursor-pointer cursor-pointer">
                                     </div>
                                     <p id="error-peso-imagen" class="text-xs text-rose-600 font-bold hidden flex items-center gap-1">
                                         <span class="material-symbols-outlined text-sm">warning</span>
@@ -118,15 +118,6 @@
                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#F97F2D] focus:ring-1 focus:ring-[#F97F2D]">
                         </div>
 
-                        <div>
-                            <label for="precio" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                                Precio *
-                            </label>
-                            <input type="number" id="precio" name="precio" value="{{ old('precio') }}" min="0.01" max="999999.99" step="0.01" required
-                                   placeholder="Ej: 8500"
-                                   class="w-full px-4 py-3 rounded-xl border border-gray-300 text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#F97F2D] focus:ring-1 focus:ring-[#F97F2D]">
-                        </div>
-
                         <!-- 3. DESCRIPCIÓN DEL PLATILLO -->
                         <div>
                             <label for="descripcion" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
@@ -140,19 +131,7 @@
                                       class="w-full px-4 py-3 rounded-xl border border-gray-300 text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#F97F2D] focus:ring-1 focus:ring-[#F97F2D]">{{ old('descripcion') }}</textarea>
                         </div>
 
-                        <div>
-                            <label for="momento" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
-                                Tiempo de comida *
-                            </label>
-                            <select id="momento" name="momento" required
-                                class="w-full px-4 py-3 rounded-xl border border-gray-300 text-xs font-medium text-gray-800 focus:outline-none focus:border-[#F97F2D] focus:ring-1 focus:ring-[#F97F2D]">
-                                @foreach(['desayuno' => 'Desayuno', 'almuerzo' => 'Almuerzo', 'refrigerio' => 'Refrigerio'] as $valor => $etiqueta)
-                                    <option value="{{ $valor }}" {{ old('momento', 'almuerzo') === $valor ? 'selected' : '' }}>{{ $etiqueta }}</option>
-                                @endforeach
-                            </select>
-                        </div>
-
-                        <!-- Disponibilidad (Disponible / Agotado) -->
+                        <!-- 4. DISPONIBILIDAD (DISPONIBLE / AGOTADO) -->
                         <div class="space-y-2 pt-1">
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                 Estado Inicial de Disponibilidad *
@@ -266,4 +245,3 @@
 
 </body>
 </html>
-

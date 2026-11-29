@@ -23,20 +23,18 @@ class RegisterController extends Controller
 
     public function register(Request $request)
     {
-        // Normalizar cédula y ficha (remover espacios, puntos, guiones)
+        // 1. Normalización de cédula / documento (remover espacios, puntos, guiones)
         $rawCedula = $request->input('cedula') ?? $request->input('documento') ?? '';
         $cedulaNormalizada = preg_replace('/[^0-9]/', '', (string) $rawCedula);
-        $fichaNormalizada  = preg_replace('/[^0-9]/', '', (string) $request->input('ficha'));
 
+        // Inyectar cédula normalizada al request para validaciones estándar
         $request->merge([
             'cedula' => $cedulaNormalizada,
-            'ficha'  => $fichaNormalizada,
             'email'  => strtolower(trim((string) $request->email)),
         ]);
 
         $request->validate([
             'cedula'   => 'required|numeric|digits_between:5,20',
-            'ficha'    => 'required|numeric|digits_between:4,10',
             'name'     => 'required|string|max:255',
             'email'    => 'required|email|max:255',
             'password' => [
@@ -51,9 +49,6 @@ class RegisterController extends Controller
             'cedula.required'       => 'El número de cédula es obligatorio.',
             'cedula.numeric'        => 'La cédula debe contener únicamente números.',
             'cedula.digits_between' => 'La cédula debe tener entre 5 y 20 dígitos.',
-            'ficha.required'        => 'La ficha del curso es obligatoria.',
-            'ficha.numeric'         => 'La ficha debe contener únicamente números.',
-            'ficha.digits_between'  => 'La ficha debe tener entre 4 y 10 dígitos.',
             'name.required'         => 'El nombre completo es obligatorio.',
             'email.required'        => 'El correo electrónico es obligatorio.',
             'email.email'           => 'Ingresa un correo electrónico válido.',
@@ -62,13 +57,12 @@ class RegisterController extends Controller
             'password.min'          => 'La contraseña debe tener al menos 8 caracteres.',
         ]);
 
-        // Verificar que la cédula esté en el padrón oficial activo
-        $beneficiarioPadron = BeneficiarioSena::where('numero_documento', $cedulaNormalizada)
-            ->where('activo', true)
-            ->first();
+        // 2. Consulta en el padrón oficial de beneficiarios SENA
+        $beneficiarioPadron = BeneficiarioSena::where('numero_documento', $cedulaNormalizada)->first();
 
-        if (!$beneficiarioPadron) {
-            $mensajeError = 'Tu cédula no está registrada como beneficiario activo del SENA.';
+        // Si la cédula NO está registrada en la base de datos o no está activa
+        if (!$beneficiarioPadron || !$beneficiarioPadron->activo) {
+            $mensajeError = 'No haces parte del beneficio alimentario SENA. Tu número de cédula no se encuentra registrado en el padrón oficial de beneficiarios habilitados.';
 
             if ($request->expectsJson() || $request->is('api/*') || $request->is('auth/*')) {
                 return response()->json([
@@ -80,11 +74,12 @@ class RegisterController extends Controller
 
             return back()
                 ->withInput($request->except(['password', 'password_confirmation']))
-                ->with('rechazo_beneficiario', true)
-                ->withErrors(['cedula' => $mensajeError]);
+                ->withErrors([
+                    'cedula' => $mensajeError,
+                ]);
         }
 
-        // Verificar duplicados por cédula o email
+        // 3. Verificar que no exista ya una cuenta activa o registrada con esa cédula o correo
         $usuarioExistente = User::where('documento', $cedulaNormalizada)
             ->orWhere('email', $request->email)
             ->first();
@@ -104,30 +99,32 @@ class RegisterController extends Controller
 
             return back()
                 ->withInput($request->except(['password', 'password_confirmation']))
-                ->withErrors(['cedula' => $mensajeDuplicado]);
+                ->withErrors([
+                    'cedula' => $mensajeDuplicado,
+                ]);
         }
 
-        $nombreUsuario = trim($request->name) ?: $beneficiarioPadron->nombre_completo;
+        // 4. Crear la cuenta del usuario
+        $nombreUsuario = !empty($request->name) ? trim($request->name) : $beneficiarioPadron->nombre_completo;
 
-        // Crear usuario con ficha
         $user = User::create([
             'nombre'        => $nombreUsuario,
             'name'          => $nombreUsuario,
             'email'         => $request->email,
             'documento'     => $cedulaNormalizada,
-            'ficha'         => $fichaNormalizada,
             'password_hash' => Hash::make($request->password),
             'password'      => $request->password,
             'activo'        => true,
         ]);
 
-        // Asignar rol beneficiario
+        // 5. Asignación ESTRICTA y FORZADA en el backend del rol 'beneficiario'
         $rolBeneficiario = Role::firstOrCreate(
             ['nombre' => 'beneficiario'],
             ['descripcion' => 'Aprendiz Beneficiario SENA']
         );
         $user->roles()->sync([$rolBeneficiario->id]);
 
+        // 6. Iniciar sesión si aplica sesión HTTP
         Auth::login($user);
         if ($request->hasSession()) {
             $request->session()->regenerate();
@@ -136,19 +133,17 @@ class RegisterController extends Controller
         if ($request->expectsJson() || $request->is('api/*') || $request->is('auth/*')) {
             return response()->json([
                 'success' => true,
-                'message' => 'Cuenta creada exitosamente.',
+                'message' => 'Cuenta creada exitosamente con rol beneficiario.',
                 'user'    => [
                     'id'        => $user->id,
                     'nombre'    => $user->nombre,
                     'email'     => $user->email,
                     'documento' => $user->documento,
-                    'ficha'     => $user->ficha,
                     'rol'       => 'beneficiario',
                 ],
             ], 201);
         }
 
-        return redirect()->route('dashboard')
-            ->with('success', '¡Cuenta creada con éxito! Tu beneficio alimentario SENA está activo.');
+        return redirect()->route('dashboard')->with('success', '¡Cuenta creada con éxito! Tu beneficio alimentario SENA está activo.');
     }
 }

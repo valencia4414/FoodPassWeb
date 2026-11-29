@@ -5,15 +5,13 @@
     /* Estilos globales de Modo Oscuro para toda la app */
     html.dark body,
     html.dark main,
-    html.dark .bg-\[\#E8F7D4\],
-    html.dark .bg-\[\#E8F7D4\],
-    html.dark .bg-\[\#E8F7D4\],
-    html.dark .bg-\[\#E8F7D4\],
+    html.dark .bg-\[\#f0ffd8\],
+    html.dark .bg-\[\#F8F9FA\],
     html.dark .bg-fp-light,
     html.dark .bg-fp-bg,
     html.dark .bg-background {
         background-color: #121f05 !important;
-        color: #EBF7D8 !important;
+        color: #e8facd !important;
     }
     html.dark .bg-white,
     html.dark .bg-surface-container-lowest,
@@ -28,13 +26,13 @@
     html.dark .bg-surface-container-low,
     html.dark .bg-surface-container {
         background-color: #223015 !important;
-        color: #EBF7D8 !important;
+        color: #e8facd !important;
         border-color: rgba(255, 255, 255, 0.08) !important;
     }
     html.dark .bg-surface-container-high,
     html.dark .bg-surface-container-highest {
         background-color: #2a3a1b !important;
-        color: #E8F7D4 !important;
+        color: #f0ffd8 !important;
         border-color: rgba(255, 255, 255, 0.12) !important;
     }
     html.dark .text-gray-900,
@@ -43,7 +41,7 @@
     html.dark .text-slate-800,
     html.dark .text-slate-700,
     html.dark .text-\[\#121f05\],
-    html.dark .text-\[\#283E16\],
+    html.dark .text-\[\#283618\],
     html.dark .text-on-background,
     html.dark .text-on-surface,
     html.dark .text-black {
@@ -60,7 +58,7 @@
     }
     html.dark .text-fp-dark,
     html.dark .text-fp-darkgreen {
-        color: #EBF7D8 !important;
+        color: #e8facd !important;
     }
     html.dark header.bg-white,
     html.dark header.bg-white\/90,
@@ -91,7 +89,7 @@
     }
     html.dark table thead th {
         background-color: #202d14 !important;
-        color: #EBF7D8 !important;
+        color: #e8facd !important;
         border-color: rgba(255, 255, 255, 0.1) !important;
     }
     html.dark table tbody tr {
@@ -107,8 +105,8 @@
 <script>
     (function() {
         try {
-            const savedTheme = localStorage.getItem('fp_theme');
-            if (savedTheme === 'dark') {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark' || (!savedTheme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
                 document.documentElement.classList.add('dark');
                 document.documentElement.classList.remove('light');
             } else {
@@ -120,36 +118,10 @@
 </script>
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 <aside
-    class="flex flex-col z-40 h-screen w-64 fixed left-0 top-0 overflow-y-auto shadow-2xl font-['Plus_Jakarta_Sans',sans-serif] tracking-wide shrink-0"
-    style="background: linear-gradient(180deg, #283E16 0%, #344a1e 60%, #283E16 100%);">
-    <div class="p-5 border-b border-white/10">
-        <!-- Logo oficial FoodPass estilo móvil sobre tarjeta blanca -->
-        <div class="bg-[#FDFDF7] rounded-2xl py-3 px-4 flex flex-col items-center justify-center shadow-md">
-            <svg width="68" height="44" viewBox="0 0 80 52" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <!-- Mitad superior naranja del ticket -->
-                <path d="M12 4H68C70.2091 4 72 5.79086 72 8V22C69.2386 22 67 24.2386 67 27" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M8 22V8C8 5.79086 9.79086 4 12 4" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
-                <path d="M8 22C10.7614 22 13 24.2386 13 27" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Mitad inferior verde del ticket -->
-                <path d="M13 27C13 29.7614 10.7614 32 8 32V44C8 46.2091 9.79086 48 12 48H68C70.2091 48 72 46.2091 72 44V32C69.2386 32 67 29.7614 67 27" stroke="#2F9B34" stroke-width="2.5" stroke-linecap="round"/>
-                <!-- Rayitas del medidor / reloj naranja -->
-                <line x1="40" y1="11" x2="40" y2="15" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
-                <line x1="31" y1="13" x2="33" y2="16.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
-                <line x1="49" y1="13" x2="47" y2="16.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
-                <line x1="24" y1="19" x2="27.5" y2="21.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
-                <line x1="56" y1="19" x2="52.5" y2="21.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
-                <line x1="21" y1="27" x2="25" y2="27" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
-                <line x1="59" y1="27" x2="55" y2="27" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
-                <!-- Agujas verdes -->
-                <line x1="40" y1="31" x2="36" y2="19" stroke="#2F9B34" stroke-width="2" stroke-linecap="round"/>
-                <line x1="40" y1="31" x2="41.5" y2="18" stroke="#2F9B34" stroke-width="2" stroke-linecap="round"/>
-                <circle cx="40" cy="31" r="1.5" fill="#2F9B34"/>
-            </svg>
-            <div class="font-extrabold text-xl tracking-tight leading-none mt-1">
-                <span class="text-[#F97F2D]">Food</span><span class="text-[#2F9B34]">Pass</span>
-            </div>
-            <p class="text-[9px] font-bold text-[#283E16] tracking-wide mt-0.5">Gestión Alimentaria</p>
-        </div>
+    class="flex flex-col z-40 h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#273517] shadow-2xl font-['Plus_Jakarta_Sans',sans-serif] tracking-wide shrink-0">
+    <div class="p-8">
+        <h1 class="text-2xl font-bold text-white mb-1">FoodPass</h1>
+        <p class="text-white/50 text-xs uppercase tracking-widest font-bold">The Artisanal Ledger</p>
     </div>
 
     <nav class="flex-1 px-4 space-y-2">
@@ -228,11 +200,11 @@
                  if (this.isDark) {
                      document.documentElement.classList.add('dark');
                      document.documentElement.classList.remove('light');
-                     localStorage.setItem('fp_theme', 'dark');
+                     localStorage.setItem('theme', 'dark');
                  } else {
                      document.documentElement.classList.remove('dark');
                      document.documentElement.classList.add('light');
-                     localStorage.setItem('fp_theme', 'light');
+                     localStorage.setItem('theme', 'light');
                  }
                  window.dispatchEvent(new CustomEvent('theme-changed', { detail: { dark: this.isDark } }));
              }

@@ -10,10 +10,10 @@
             darkMode: "class"
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #E8F7D4; color: #121f05; }
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; color: #1E293B; }
         [x-cloak] { display: none !important; }
     </style>
 </head>
@@ -29,7 +29,7 @@
                 <a href="{{ route('admin.platillos.index') }}" class="p-1.5 rounded-xl text-gray-500 hover:text-black hover:bg-gray-100 transition-colors" title="Volver a Platillos del Día">
                     <span class="material-symbols-outlined text-[20px]">arrow_back</span>
                 </a>
-                <h1 class="text-base font-bold text-[#283E16]">Detalle del Platillo del Día</h1>
+                <h1 class="text-base font-bold text-[#283618]">Detalle del Platillo del Día</h1>
             </div>
 
             <div class="flex items-center gap-2">
@@ -89,7 +89,7 @@
                         <span>Regresar a la lista</span>
                     </a>
 
-                    <a href="{{ route('admin.platillos.edit', $platillo->id) }}" class="px-5 py-2.5 rounded-xl bg-[#283E16] hover:bg-black text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
+                    <a href="{{ route('admin.platillos.edit', $platillo->id) }}" class="px-5 py-2.5 rounded-xl bg-[#283618] hover:bg-black text-white text-xs font-bold shadow-sm flex items-center gap-1.5">
                         <span class="material-symbols-outlined text-[18px]">edit</span>
                         <span>Editar</span>
                     </a>
@@ -100,4 +100,3 @@
 
 </body>
 </html>
-

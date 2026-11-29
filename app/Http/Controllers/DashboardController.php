@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
-use App\Models\Canje;
 
 class DashboardController extends Controller
 {
@@ -17,13 +16,6 @@ class DashboardController extends Controller
             return redirect()->route('admin.platillos.index');
         }
 
-        $totalCanjes = Canje::where('usuario_id', $usuario->id)->count();
-        $canjesRecientes = Canje::with('restaurante')
-            ->where('usuario_id', $usuario->id)
-            ->latest('creado_en')
-            ->take(5)
-            ->get();
-
-        return view('dashboard_foodpass.dashboard', compact('usuario', 'totalCanjes', 'canjesRecientes'));
+        return view('dashboard_foodpass.dashboard', compact('usuario'));
     }
 }

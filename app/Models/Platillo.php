@@ -24,7 +24,6 @@ class Platillo extends Model
     protected $fillable = [
         'restaurante_id',
         'categoria_id',
-        'momento',
         'nombre',
         'descripcion',
         'precio',

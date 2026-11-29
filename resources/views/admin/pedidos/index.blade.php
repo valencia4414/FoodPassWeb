@@ -10,10 +10,10 @@
             darkMode: "class"
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #E8F7D4; color: #121f05; }
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; color: #1E293B; }
     </style>
 </head>
 <body class="flex h-screen overflow-hidden">
@@ -25,12 +25,12 @@
         <!-- Header -->
         <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0 z-10 shadow-sm">
             <div class="flex items-center gap-3">
-                <span class="px-3 py-1 rounded-full bg-[#283E16] text-white text-xs font-bold uppercase tracking-wider">Administración</span>
-                <h1 class="text-base font-bold text-[#283E16]">Pedidos Registrados en la Cafetería</h1>
+                <span class="px-3 py-1 rounded-full bg-[#283618] text-white text-xs font-bold uppercase tracking-wider">Administración</span>
+                <h1 class="text-base font-bold text-[#283618]">Pedidos Registrados en la Cafetería</h1>
             </div>
 
             <div class="flex items-center gap-2">
-                <a href="{{ route('admin.pedidos') }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ !$estado ? 'bg-[#283E16] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">Todos</a>
+                <a href="{{ route('admin.pedidos') }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ !$estado ? 'bg-[#283618] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">Todos</a>
                 <a href="{{ route('admin.pedidos', ['estado' => 'pendiente']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ strtolower((string)$estado) === 'pendiente' ? 'bg-[#F97F2D] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">Pendientes</a>
                 <a href="{{ route('admin.pedidos', ['estado' => 'preparacion']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ in_array(strtolower((string)$estado), ['preparacion', 'en_preparacion']) ? 'bg-amber-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">En preparación</a>
                 <a href="{{ route('admin.pedidos', ['estado' => 'entregado']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ strtolower((string)$estado) === 'entregado' ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">Entregados</a>
@@ -133,4 +133,3 @@
 
 </body>
 </html>
-

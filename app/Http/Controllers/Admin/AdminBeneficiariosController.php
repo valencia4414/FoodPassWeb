@@ -5,7 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\BeneficiarioSena;
 use App\Models\CargaBeneficiario;
-use App\Models\Canje;
+use App\Models\Pedido;
 use App\Models\User;
 use App\Services\BeneficiariosImportService;
 use App\Services\SrsFoodPassService;
@@ -15,10 +15,13 @@ use Illuminate\Support\Facades\Storage;
 
 class AdminBeneficiariosController extends Controller
 {
+    /**
+     * Lista de Beneficiarios administrables y registro histórico de cargas.
+     */
     public function index(Request $request)
     {
         $busqueda = $request->input('buscar');
-        $filtroEstado = $request->input('estado');
+        $filtroEstado = $request->input('estado'); // 'activos', 'inactivos', 'todos'
 
         $query = BeneficiarioSena::query();
 
@@ -41,9 +44,10 @@ class AdminBeneficiariosController extends Controller
                                ->paginate(20);
 
         $totalBeneficiarios = BeneficiarioSena::count();
-        $totalActivos       = BeneficiarioSena::where('activo', 1)->count();
-        $totalInactivos     = BeneficiarioSena::where('activo', 0)->count();
+        $totalActivos = BeneficiarioSena::where('activo', 1)->count();
+        $totalInactivos = BeneficiarioSena::where('activo', 0)->count();
 
+        // Historial de cargas automáticas y manuales del padrón
         $historialCargas = CargaBeneficiario::orderByDesc('id')->take(10)->get();
 
         return view('admin.beneficiarios.index', compact(
@@ -57,6 +61,9 @@ class AdminBeneficiariosController extends Controller
         ));
     }
 
+    /**
+     * Registrar un nuevo aprendiz en la lista de beneficiarios manualmente.
+     */
     public function store(Request $request)
     {
         $request->validate([
@@ -66,7 +73,7 @@ class AdminBeneficiariosController extends Controller
             'activo'           => 'required|in:0,1',
         ]);
 
-        $email  = strtolower(trim($request->email));
+        $email = strtolower(trim($request->email));
         $activo = (bool) $request->activo;
 
         $beneficiario = BeneficiarioSena::updateOrCreate(
@@ -89,10 +96,13 @@ class AdminBeneficiariosController extends Controller
         return back()->with('success', "Aprendiz {$beneficiario->nombre_completo} guardado correctamente (" . ($activo ? 'Activo con acceso a QR' : 'Inactivo sin acceso a QR') . ').');
     }
 
+    /**
+     * Activar o Inactivar un beneficiario (con 1 clic).
+     */
     public function toggleActivo($id)
     {
         $beneficiario = BeneficiarioSena::findOrFail($id);
-        $nuevoEstado  = !$beneficiario->activo;
+        $nuevoEstado = !$beneficiario->activo;
 
         $beneficiario->activo = $nuevoEstado;
         $beneficiario->sincronizado_at = now();
@@ -106,12 +116,15 @@ class AdminBeneficiariosController extends Controller
         );
 
         $msg = $nuevoEstado
-            ? "¡{$beneficiario->nombre_completo} ha sido ACTIVADO en el padrón!"
-            : "{$beneficiario->nombre_completo} ha sido INACTIVADO en el padrón.";
+            ? "¡{$beneficiario->nombre_completo} ha sido ACTIVADO en el padrón! Ahora tiene acceso al código QR."
+            : "{$beneficiario->nombre_completo} ha sido INACTIVADO en el padrón. Ya no podrá generar el código QR de beneficio.";
 
         return back()->with('success', $msg);
     }
 
+    /**
+     * Carga de archivo Excel (.xlsx), OpenDocument (.ods) o CSV para sincronización automática del padrón.
+     */
     public function subirArchivo(Request $request, BeneficiariosImportService $importService)
     {
         $request->validate([
@@ -121,7 +134,7 @@ class AdminBeneficiariosController extends Controller
             'archivo.max'      => 'El archivo no debe exceder los 10 megabytes.',
         ]);
 
-        $archivo   = $request->file('archivo');
+        $archivo = $request->file('archivo');
         $extension = strtolower($archivo->getClientOriginalExtension());
         $formatosValidos = ['xlsx', 'ods', 'csv', 'txt'];
 
@@ -133,9 +146,9 @@ class AdminBeneficiariosController extends Controller
             $usuarioEjecutor = auth()->user() ? auth()->user()->nombre . " (" . auth()->user()->email . ")" : 'Administrador';
             $res = $importService->procesar($archivo, $usuarioEjecutor);
 
-            $mensaje = "Sincronización finalizada: {$res['aprendices_activados']} aprendices activados y {$res['aprendices_inactivados']} inactivados.";
+            $mensaje = "Sincronización finalizada: {$res['aprendices_activados']} aprendices activados en el padrón y {$res['aprendices_inactivados']} inactivados.";
             if ($res['errores_count'] > 0) {
-                $mensaje .= " Se omitieron {$res['errores_count']} fila(s) con inconsistencias.";
+                $mensaje .= " Se omitieron {$res['errores_count']} fila(s) con inconsistencias (consulte el historial de cargas).";
             }
 
             return back()->with('success', $mensaje);
@@ -144,19 +157,26 @@ class AdminBeneficiariosController extends Controller
         }
     }
 
+    /**
+     * Descargar copia de seguridad de un archivo de padrón cargado previamente.
+     */
     public function descargarArchivoCarga($id)
     {
         $carga = CargaBeneficiario::findOrFail($id);
         if (!Storage::disk('local')->exists($carga->ruta_archivo_privado)) {
-            return back()->with('error', 'El archivo privado ya no se encuentra disponible.');
+            return back()->with('error', 'El archivo privado ya no se encuentra disponible en el almacenamiento del servidor.');
         }
+
         return Storage::disk('local')->download($carga->ruta_archivo_privado, $carga->nombre_archivo_original);
     }
 
+    /**
+     * Eliminar un aprendiz de la lista de beneficiarios.
+     */
     public function destroy($id)
     {
         $beneficiario = BeneficiarioSena::findOrFail($id);
-        $email  = $beneficiario->email;
+        $email = $beneficiario->email;
         $nombre = $beneficiario->nombre_completo;
 
         $beneficiario->delete();
@@ -164,7 +184,7 @@ class AdminBeneficiariosController extends Controller
         SrsFoodPassService::registrarAuditoria(
             'ADMIN_BENEFICIARIO_ELIMINADO',
             'Administración',
-            "Aprendiz {$nombre} ({$email}) eliminado de la lista de beneficiarios.",
+            "Aprendiz {$nombre} ({$email}) eliminado de la lista de beneficiarios por el Administrador.",
             ['email' => $email]
         );
 
@@ -172,40 +192,36 @@ class AdminBeneficiariosController extends Controller
     }
 
     /**
-     * Gestión de Canjes de la Cafetería para Administradores.
+     * Gestión de Pedidos de la Cafetería para Administradores.
      */
-    public function canjes(Request $request)
+    public function pedidos(Request $request)
     {
         $estado = $request->input('estado');
 
-        $query = Canje::with('user')->orderByDesc('id');
+        $query = Pedido::with('usuario')->orderByDesc('id');
 
         if ($estado) {
             $query->where('estado', $estado);
         }
 
-        $canjes = $query->paginate(25);
+        $pedidos = $query->paginate(25);
 
-        return view('admin.canjes.index', compact('canjes', 'estado'));
+        return view('admin.pedidos.index', compact('pedidos', 'estado'));
     }
 
     /**
-     * Actualizar estado de un canje.
+     * Actualizar estado de un pedido (en preparación, listo, entregado, cancelado).
      */
-    public function actualizarEstadoCanje(Request $request, $id)
+    public function actualizarEstadoPedido(Request $request, $id)
     {
         $request->validate([
-            'estado' => 'required|in:pendiente,exitoso,entregado,expirado,rechazado',
+            'estado' => 'required|in:pendiente,preparacion,entregado,cancelado',
         ]);
 
-        $canje = Canje::findOrFail($id);
-        $canje->estado = $request->estado;
-        $canje->save();
+        $pedido = Pedido::findOrFail($id);
+        $pedido->estado = $request->estado;
+        $pedido->save();
 
-        return back()->with(
-            'success',
-            'Canje #FP-' . str_pad($canje->id, 4, '0', STR_PAD_LEFT)
-            . " actualizado a estado '" . ucfirst($canje->estado) . "'."
-        );
+        return back()->with('success', "Pedido #FP-" . str_pad($pedido->id, 4, '0', STR_PAD_LEFT) . " actualizado a estado '" . ucfirst($pedido->estado) . "'.");
     }
 }

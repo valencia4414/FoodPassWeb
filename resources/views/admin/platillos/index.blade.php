@@ -10,10 +10,10 @@
             darkMode: "class"
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #E8F7D4; color: #121f05; }
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; color: #1E293B; }
         [x-cloak] { display: none !important; }
     </style>
 </head>
@@ -26,10 +26,10 @@
         <!-- Header Superior de la Administración -->
         <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0 z-10 shadow-sm">
             <div class="flex items-center gap-3">
-                <span class="px-3 py-1 rounded-full bg-[#283E16] text-white text-[11px] font-bold uppercase tracking-wider">
+                <span class="px-3 py-1 rounded-full bg-[#283618] text-white text-[11px] font-bold uppercase tracking-wider">
                     Administración
                 </span>
-                <h1 class="text-base font-bold text-[#283E16]">Gestión Exclusiva: Platillos del Día</h1>
+                <h1 class="text-base font-bold text-[#283618]">Gestión Exclusiva: Platillos del Día</h1>
             </div>
 
             <div class="flex items-center gap-3">
@@ -65,7 +65,7 @@
                     <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Platillos del Día</p>
-                            <p class="text-3xl font-extrabold text-[#283E16] mt-1">{{ $totalCount }}</p>
+                            <p class="text-3xl font-extrabold text-[#283618] mt-1">{{ $totalCount }}</p>
                             <p class="text-xs text-gray-400 mt-0.5">En el menú activo</p>
                         </div>
                         <div class="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-600">
@@ -198,7 +198,7 @@
                                         <td class="py-3.5 px-6 text-right space-x-2">
                                             <!-- Editar -->
                                             <a href="{{ route('admin.platillos.edit', $p->id) }}"
-                                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-[#283E16] hover:text-white text-gray-700 text-xs font-bold transition-all shadow-sm"
+                                               class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-[#283618] hover:text-white text-gray-700 text-xs font-bold transition-all shadow-sm"
                                                title="Editar foto, nombre, descripción y disponibilidad">
                                                 <span class="material-symbols-outlined text-[16px]">edit</span>
                                                 <span>Editar</span>
@@ -241,4 +241,3 @@
 
 </body>
 </html>
-

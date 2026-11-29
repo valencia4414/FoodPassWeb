@@ -10,11 +10,11 @@
             darkMode: "class"
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
     <style>
-        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #E8F7D4; color: #121f05; }
+        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; color: #1E293B; }
         [x-cloak] { display: none !important; }
     </style>
 </head>
@@ -27,8 +27,8 @@
         <!-- Header -->
         <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0 z-10 shadow-sm">
             <div class="flex items-center gap-3">
-                <span class="px-3 py-1 rounded-full bg-[#283E16] text-white text-xs font-bold uppercase tracking-wider">Gestión SENA</span>
-                <h1 class="text-base font-bold text-[#283E16]">Padrón Oficial de Beneficiarios (Apoyo Alimentario)</h1>
+                <span class="px-3 py-1 rounded-full bg-[#283618] text-white text-xs font-bold uppercase tracking-wider">Gestión SENA</span>
+                <h1 class="text-base font-bold text-[#283618]">Padrón Oficial de Beneficiarios (Apoyo Alimentario)</h1>
             </div>
 
             <div class="flex items-center gap-3">
@@ -39,7 +39,7 @@
                 </button>
 
                 <button type="button" @click="modalSubir = true"
-                        class="px-4 py-2 rounded-xl bg-white border border-[#283E16] text-[#283E16] hover:bg-green-50 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm">
+                        class="px-4 py-2 rounded-xl bg-white border border-[#283618] text-[#283618] hover:bg-green-50 text-xs font-bold flex items-center gap-1.5 transition-colors shadow-sm">
                     <span class="material-symbols-outlined text-[18px]">upload_file</span>
                     <span>Cargar Listado (.xlsx / .ods)</span>
                 </button>
@@ -76,7 +76,7 @@
                     <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100 flex items-center justify-between">
                         <div>
                             <p class="text-[11px] font-bold uppercase tracking-wider text-gray-500">Total en Padrón</p>
-                            <p class="text-3xl font-extrabold text-[#283E16] mt-1">{{ $totalBeneficiarios }}</p>
+                            <p class="text-3xl font-extrabold text-[#283618] mt-1">{{ $totalBeneficiarios }}</p>
                             <p class="text-xs text-gray-400 mt-0.5">Aprendices en base de datos</p>
                         </div>
                         <div class="w-12 h-12 rounded-2xl bg-gray-100 flex items-center justify-center text-gray-600">
@@ -112,8 +112,8 @@
                     <div class="bg-white rounded-3xl p-5 shadow-sm border border-gray-100">
                         <div class="flex items-center justify-between mb-3">
                             <div class="flex items-center gap-2">
-                                <span class="material-symbols-outlined text-[#283E16] text-[20px]">history_edu</span>
-                                <h3 class="text-xs font-bold uppercase tracking-wider text-[#283E16]">Historial de Cargas de Padrón (.xlsx / .ods)</h3>
+                                <span class="material-symbols-outlined text-[#283618] text-[20px]">history_edu</span>
+                                <h3 class="text-xs font-bold uppercase tracking-wider text-[#283618]">Historial de Cargas de Padrón (.xlsx / .ods)</h3>
                             </div>
                             <span class="text-[11px] text-gray-400">Últimas 10 cargas registradas</span>
                         </div>
@@ -141,7 +141,7 @@
                                             </td>
                                             <td class="py-2.5 px-4 font-semibold text-gray-900">
                                                 <span class="inline-flex items-center gap-1.5">
-                                                    <span class="material-symbols-outlined text-[16px] text-[#283E16]">table_chart</span>
+                                                    <span class="material-symbols-outlined text-[16px] text-[#283618]">table_chart</span>
                                                     <span>{{ $c->nombre_archivo_original }}</span>
                                                 </span>
                                             </td>
@@ -181,7 +181,7 @@
                                             <td class="py-2.5 px-4 text-right">
                                                 <a href="{{ route('admin.beneficiarios.cargas.descargar', $c->id) }}"
                                                    title="Descargar copia del archivo original"
-                                                   class="inline-flex items-center gap-1 text-[11px] font-bold text-[#283E16] hover:text-[#F97F2D] transition-colors">
+                                                   class="inline-flex items-center gap-1 text-[11px] font-bold text-[#283618] hover:text-[#F97F2D] transition-colors">
                                                     <span class="material-symbols-outlined text-[16px]">download</span>
                                                     <span>Bpal</span>
                                                 </a>
@@ -209,7 +209,7 @@
                             <option value="inactivos" {{ $filtroEstado === 'inactivos' ? 'selected' : '' }}>Solo Inactivos</option>
                         </select>
 
-                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#283E16] text-white text-xs font-bold hover:bg-black transition-colors">
+                        <button type="submit" class="px-4 py-2.5 rounded-xl bg-[#283618] text-white text-xs font-bold hover:bg-black transition-colors">
                             Buscar
                         </button>
 
@@ -245,7 +245,7 @@
                                             {{ $b->email }}
                                         </td>
                                         <td class="py-3.5 px-6 text-gray-600">
-                                            <span class="font-bold text-[#283E16]">Ficha {{ $b->ficha ?: '3173467' }}</span>
+                                            <span class="font-bold text-[#283618]">Ficha {{ $b->ficha ?: '3173467' }}</span>
                                             <div class="text-[10px] text-gray-400">{{ $b->programa ?: 'ADSO - CEAI' }}</div>
                                         </td>
                                         <td class="py-3.5 px-6 text-center">
@@ -316,7 +316,7 @@
     <div x-show="modalNuevo" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
         <div class="bg-white rounded-3xl max-w-md w-full p-6 shadow-2xl space-y-4" @click.away="modalNuevo = false">
             <div class="flex items-center justify-between border-b pb-3">
-                <h3 class="text-base font-extrabold text-[#283E16]">Registrar Aprendiz Beneficiario</h3>
+                <h3 class="text-base font-extrabold text-[#283618]">Registrar Aprendiz Beneficiario</h3>
                 <button type="button" @click="modalNuevo = false" class="text-gray-400 hover:text-gray-700">
                     <span class="material-symbols-outlined">close</span>
                 </button>
@@ -374,8 +374,8 @@
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4" @click.away="modalSubir = false">
             <div class="flex items-center justify-between border-b pb-3">
                 <div class="flex items-center gap-2">
-                    <span class="material-symbols-outlined text-[#283E16]">upload_file</span>
-                    <h3 class="text-base font-extrabold text-[#283E16]">Cargar Padrón Oficial de Beneficiarios</h3>
+                    <span class="material-symbols-outlined text-[#283618]">upload_file</span>
+                    <h3 class="text-base font-extrabold text-[#283618]">Cargar Padrón Oficial de Beneficiarios</h3>
                 </div>
                 <button type="button" @click="modalSubir = false" class="text-gray-400 hover:text-gray-700">
                     <span class="material-symbols-outlined">close</span>
@@ -384,12 +384,12 @@
 
             <form action="{{ route('admin.beneficiarios.subir') }}" method="POST" enctype="multipart/form-data" class="space-y-4">
                 @csrf
-                <div class="border-2 border-dashed border-[#283E16]/30 rounded-2xl p-6 text-center hover:border-[#F97F2D] transition-colors bg-gray-50">
+                <div class="border-2 border-dashed border-[#283618]/30 rounded-2xl p-6 text-center hover:border-[#F97F2D] transition-colors bg-gray-50">
                     <span class="material-symbols-outlined text-4xl text-[#F97F2D] mb-1">description</span>
                     <p class="text-xs font-bold text-gray-800">Selecciona el archivo oficial de beneficiarios</p>
                     <p class="text-[11px] text-gray-500 mb-3">Formatos admitidos: Excel (.xlsx), OpenDocument (.ods) o (.csv)</p>
                     <input type="file" name="archivo" required accept=".xlsx,.ods,.csv,.txt"
-                           class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#283E16] file:text-white hover:file:bg-black cursor-pointer">
+                           class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#283618] file:text-white hover:file:bg-black cursor-pointer">
                 </div>
 
                 <div class="rounded-xl bg-amber-50 border border-amber-200 p-3 text-xs text-amber-900 space-y-1">
@@ -408,7 +408,7 @@
                     <button type="button" @click="modalSubir = false" class="flex-1 py-2.5 border rounded-xl text-xs font-bold text-gray-600 hover:bg-gray-50">
                         Cancelar
                     </button>
-                    <button type="submit" class="flex-1 py-2.5 bg-[#283E16] hover:bg-black text-white rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-1.5">
+                    <button type="submit" class="flex-1 py-2.5 bg-[#283618] hover:bg-black text-white rounded-xl text-xs font-bold shadow-md flex items-center justify-center gap-1.5">
                         <span class="material-symbols-outlined text-[16px]">sync</span>
                         <span>Sincronizar Padrón</span>
                     </button>
@@ -421,7 +421,7 @@
     <div x-show="modalInfoColumnas" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-4">
         <div class="bg-white rounded-3xl max-w-lg w-full p-6 shadow-2xl space-y-4" @click.away="modalInfoColumnas = false">
             <div class="flex items-center justify-between border-b pb-3">
-                <h3 class="text-base font-extrabold text-[#283E16]">Columnas esperadas en el archivo (.xlsx / .ods)</h3>
+                <h3 class="text-base font-extrabold text-[#283618]">Columnas esperadas en el archivo (.xlsx / .ods)</h3>
                 <button type="button" @click="modalInfoColumnas = false" class="text-gray-400 hover:text-gray-700">
                     <span class="material-symbols-outlined">close</span>
                 </button>
@@ -430,12 +430,12 @@
             <div class="text-xs text-gray-700 space-y-3">
                 <p>El sistema detecta automáticamente los encabezados de forma flexible. Se recomiendan las siguientes columnas:</p>
                 <div class="bg-gray-50 rounded-xl p-3 border border-gray-200 font-mono text-[11px] space-y-1">
-                    <p><span class="text-[#283E16] font-bold">1. Documento:</span> documento, numero_documento, cedula, identificacion</p>
-                    <p><span class="text-[#283E16] font-bold">2. Nombre:</span> nombre, nombre_completo, aprendiz</p>
-                    <p><span class="text-[#283E16] font-bold">3. Correo:</span> email, correo, correo_institucional, correo_sena</p>
-                    <p><span class="text-[#283E16] font-bold">4. Ficha:</span> ficha, ficha_adso, codigo_ficha (Opcional, defecto 3173467)</p>
-                    <p><span class="text-[#283E16] font-bold">5. Programa:</span> programa (Opcional, defecto ADSO)</p>
-                    <p><span class="text-[#283E16] font-bold">6. Centro:</span> centro (Opcional, defecto CEAI - SENA)</p>
+                    <p><span class="text-[#283618] font-bold">1. Documento:</span> documento, numero_documento, cedula, identificacion</p>
+                    <p><span class="text-[#283618] font-bold">2. Nombre:</span> nombre, nombre_completo, aprendiz</p>
+                    <p><span class="text-[#283618] font-bold">3. Correo:</span> email, correo, correo_institucional, correo_sena</p>
+                    <p><span class="text-[#283618] font-bold">4. Ficha:</span> ficha, ficha_adso, codigo_ficha (Opcional, defecto 3173467)</p>
+                    <p><span class="text-[#283618] font-bold">5. Programa:</span> programa (Opcional, defecto ADSO)</p>
+                    <p><span class="text-[#283618] font-bold">6. Centro:</span> centro (Opcional, defecto CEAI - SENA)</p>
                 </div>
 
                 <div class="space-y-1">
@@ -447,7 +447,7 @@
             </div>
 
             <div class="pt-3">
-                <button type="button" @click="modalInfoColumnas = false" class="w-full py-2.5 bg-[#283E16] text-white rounded-xl text-xs font-bold hover:bg-black">
+                <button type="button" @click="modalInfoColumnas = false" class="w-full py-2.5 bg-[#283618] text-white rounded-xl text-xs font-bold hover:bg-black">
                     Entendido
                 </button>
             </div>
@@ -456,4 +456,3 @@
 
 </body>
 </html>
-
