@@ -12,7 +12,7 @@
             <td align="center">
                 <!-- Tarjeta Principal -->
                 <table border="0" cellpadding="0" cellspacing="0" width="100%" style="max-width: 560px; background-color: #FFFFFF; border-radius: 24px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,0.06); border: 1px solid #E2E8F0;">
-
+                    
                     <!-- Header SENA FoodPass -->
                     <tr>
                         <td style="background-color: #283618; padding: 28px 32px; text-align: center;">
@@ -46,7 +46,7 @@
                                         <div style="background-color: #FFFFFF; padding: 14px; border-radius: 16px; display: inline-block; box-shadow: 0 4px 12px rgba(0,0,0,0.06);">
                                             <img src="data:image/png;base64,{{ $qrBase64 }}" alt="Código QR FoodPass" width="220" height="220" style="display: block; width: 220px; height: 220px; border: 0;" />
                                         </div>
-
+                                        
                                         <div style="margin-top: 14px;">
                                             <span style="display: inline-block; background-color: #EBF7EE; color: #2F9B34; font-size: 12px; font-weight: 700; padding: 4px 14px; border-radius: 12px;">
                                                 ● QR Válido y Firmado Digitalmente

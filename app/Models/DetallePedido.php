@@ -18,9 +18,11 @@ class DetallePedido extends Model
         'pedido_id',
         'platillo_id',
         'cantidad',
+        'precio_unitario',
     ];
 
     protected $casts = [
+        'precio_unitario' => 'decimal:2',
         'cantidad'        => 'integer',
         'creado_en'       => 'datetime',
         'actualizado_en'  => 'datetime',

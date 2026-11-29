@@ -4,8 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Models\Platillo;
 use App\Models\Restaurante;
-use Illuminate\Http\Request;
 use Illuminate\Pagination\LengthAwarePaginator;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
@@ -28,7 +28,7 @@ class PlatilloController extends Controller
         if ($busqueda === '') {
             $platillos = $query->orderBy('creado_en', 'desc')->paginate(15);
         } else {
-            $coincidenciasExactas = (clone $query)->where('nombre', 'like', '%'.$busqueda.'%');
+            $coincidenciasExactas = (clone $query)->where('nombre', 'like', '%' . $busqueda . '%');
 
             if ($coincidenciasExactas->exists()) {
                 $platillos = $coincidenciasExactas->orderBy('creado_en', 'desc')->paginate(15);
@@ -83,8 +83,8 @@ class PlatilloController extends Controller
         }
 
         $totalCount = Platillo::count();
-        $dispCount = Platillo::where('disponible', 1)->count();
-        $agotCount = Platillo::where('disponible', 0)->count();
+        $dispCount  = Platillo::where('disponible', 1)->count();
+        $agotCount  = Platillo::where('disponible', 0)->count();
 
         return view('admin.platillos.index', compact('platillos', 'totalCount', 'dispCount', 'agotCount'));
     }
@@ -105,22 +105,22 @@ class PlatilloController extends Controller
     public function store(Request $request)
     {
         $validated = $request->validate([
-            'nombre' => 'required|string|max:255',
+            'nombre'      => 'required|string|max:255',
             'descripcion' => 'required|string',
-            'precio' => 'required|numeric|min:0.01|max:999999.99',
-            'momento' => 'required|in:desayuno,almuerzo,refrigerio',
-            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'disponible' => 'nullable',
+            'precio'      => 'required|numeric|min:0.01|max:999999.99',
+            'momento'     => 'required|in:desayuno,almuerzo,refrigerio',
+            'imagen'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'disponible'  => 'nullable',
         ], [
-            'nombre.required' => 'El nombre del platillo es obligatorio.',
+            'nombre.required'      => 'El nombre del platillo es obligatorio.',
             'descripcion.required' => 'La descripción del platillo es obligatoria.',
-            'precio.required' => 'El precio del platillo es obligatorio.',
-            'precio.numeric' => 'El precio debe ser un valor numérico.',
-            'precio.min' => 'El precio debe ser mayor que cero.',
-            'precio.max' => 'El precio no puede superar $999.999,99.',
-            'imagen.image' => 'El archivo seleccionado debe ser una imagen válida.',
-            'imagen.mimes' => 'La imagen debe ser formato JPG, JPEG, PNG o WEBP.',
-            'imagen.max' => 'La imagen no debe superar los 2MB.',
+            'precio.required'     => 'El precio del platillo es obligatorio.',
+            'precio.numeric'      => 'El precio debe ser un valor numérico.',
+            'precio.min'          => 'El precio debe ser mayor que cero.',
+            'precio.max'          => 'El precio no puede superar $999.999,99.',
+            'imagen.image'         => 'El archivo seleccionado debe ser una imagen válida.',
+            'imagen.mimes'         => 'La imagen debe ser formato JPG, JPEG, PNG o WEBP.',
+            'imagen.max'           => 'La imagen no debe superar los 2MB.',
         ]);
 
         // Guardar imagen si fue proporcionada
@@ -130,12 +130,12 @@ class PlatilloController extends Controller
 
         // Determinar estado de disponibilidad (disponible vs agotado)
         $dispInput = $request->input('disponible');
-        $validated['disponible'] = ! ($dispInput === '0' || $dispInput === 'agotado' || $dispInput === false);
+        $validated['disponible'] = !($dispInput === '0' || $dispInput === 'agotado' || $dispInput === false);
 
         // Campos por defecto de compatibilidad con la base de datos
         $validated['restaurante_id'] = Restaurante::first()?->id ?? 1;
-        $validated['categoria_id'] = 1; // Menú del día
-        $validated['stock'] = null;
+        $validated['categoria_id']   = 1; // Menú del día
+        $validated['stock']          = null;
 
         $platillo = Platillo::create($validated);
 
@@ -169,27 +169,27 @@ class PlatilloController extends Controller
     public function update(Request $request, Platillo $platillo)
     {
         $validated = $request->validate([
-            'nombre' => 'required|string|max:255',
+            'nombre'      => 'required|string|max:255',
             'descripcion' => 'required|string',
-            'precio' => 'required|numeric|min:0.01|max:999999.99',
-            'momento' => 'required|in:desayuno,almuerzo,refrigerio',
-            'imagen' => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
-            'disponible' => 'nullable',
+            'precio'      => 'required|numeric|min:0.01|max:999999.99',
+            'momento'     => 'required|in:desayuno,almuerzo,refrigerio',
+            'imagen'      => 'nullable|image|mimes:jpg,jpeg,png,webp|max:2048',
+            'disponible'  => 'nullable',
         ], [
-            'nombre.required' => 'El nombre del platillo es obligatorio.',
+            'nombre.required'      => 'El nombre del platillo es obligatorio.',
             'descripcion.required' => 'La descripción del platillo es obligatoria.',
-            'precio.required' => 'El precio del platillo es obligatorio.',
-            'precio.numeric' => 'El precio debe ser un valor numérico.',
-            'precio.min' => 'El precio debe ser mayor que cero.',
-            'precio.max' => 'El precio no puede superar $999.999,99.',
-            'imagen.image' => 'El archivo seleccionado debe ser una imagen válida.',
-            'imagen.mimes' => 'La imagen debe ser formato JPG, JPEG, PNG o WEBP.',
-            'imagen.max' => 'La imagen no debe superar los 2MB.',
+            'precio.required'     => 'El precio del platillo es obligatorio.',
+            'precio.numeric'      => 'El precio debe ser un valor numérico.',
+            'precio.min'          => 'El precio debe ser mayor que cero.',
+            'precio.max'          => 'El precio no puede superar $999.999,99.',
+            'imagen.image'         => 'El archivo seleccionado debe ser una imagen válida.',
+            'imagen.mimes'         => 'La imagen debe ser formato JPG, JPEG, PNG o WEBP.',
+            'imagen.max'           => 'La imagen no debe superar los 2MB.',
         ]);
 
         // Reemplazar imagen si se subió una nueva
         if ($request->hasFile('imagen')) {
-            if ($platillo->imagen && ! str_starts_with($platillo->imagen, 'http') && Storage::disk('public')->exists($platillo->imagen)) {
+            if ($platillo->imagen && !str_starts_with($platillo->imagen, 'http') && Storage::disk('public')->exists($platillo->imagen)) {
                 Storage::disk('public')->delete($platillo->imagen);
             }
             $validated['imagen'] = $request->file('imagen')->store('platillos', 'public');
@@ -197,15 +197,15 @@ class PlatilloController extends Controller
 
         // Determinar estado de disponibilidad
         $dispInput = $request->input('disponible');
-        $isDisponible = ! ($dispInput === '0' || $dispInput === 'agotado' || $dispInput === false);
+        $isDisponible = !($dispInput === '0' || $dispInput === 'agotado' || $dispInput === false);
 
         $platillo->update([
-            'nombre' => $validated['nombre'],
+            'nombre'      => $validated['nombre'],
             'descripcion' => $validated['descripcion'],
-            'precio' => $validated['precio'],
-            'momento' => $validated['momento'],
-            'imagen' => $validated['imagen'] ?? $platillo->imagen,
-            'disponible' => $isDisponible,
+            'precio'      => $validated['precio'],
+            'momento'     => $validated['momento'],
+            'imagen'      => $validated['imagen'] ?? $platillo->imagen,
+            'disponible'  => $isDisponible,
         ]);
 
         return redirect()
@@ -221,7 +221,7 @@ class PlatilloController extends Controller
     {
         if ($request->has('disponible')) {
             $val = $request->input('disponible');
-            $platillo->disponible = ! ($val === '0' || $val === 'agotado' || $val === false);
+            $platillo->disponible = !($val === '0' || $val === 'agotado' || $val === false);
         } else {
             $platillo->disponible = ! $platillo->disponible;
         }
@@ -232,13 +232,31 @@ class PlatilloController extends Controller
 
         if ($request->expectsJson() || $request->ajax()) {
             return response()->json([
-                'success' => true,
+                'success'    => true,
                 'disponible' => $platillo->disponible,
-                'estado' => $estado,
-                'mensaje' => "El platillo \"{$platillo->nombre}\" ahora está marcado como {$estado}.",
+                'estado'     => $estado,
+                'mensaje'    => "El platillo \"{$platillo->nombre}\" ahora está marcado como {$estado}.",
             ]);
         }
 
         return back()->with('success', "El platillo \"{$platillo->nombre}\" ahora está marcado como {$estado}.");
+    }
+
+    /**
+     * Eliminar platillo del día.
+     * DELETE /admin/platillos/{platillo}
+     */
+    public function destroy(Platillo $platillo)
+    {
+        if ($platillo->imagen && !str_starts_with($platillo->imagen, 'http') && Storage::disk('public')->exists($platillo->imagen)) {
+            Storage::disk('public')->delete($platillo->imagen);
+        }
+
+        $nombre = $platillo->nombre;
+        $platillo->delete();
+
+        return redirect()
+            ->route('admin.platillos.index')
+            ->with('success', "Platillo \"{$nombre}\" eliminado correctamente.");
     }
 }

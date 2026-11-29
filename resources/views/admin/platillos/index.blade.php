@@ -22,7 +22,7 @@
     @include('partials.sidebar')
 
     <div class="ml-64 flex-1 flex flex-col h-screen overflow-hidden">
-
+        
         <!-- Header Superior de la Administración -->
         <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0 z-10 shadow-sm">
             <div class="flex items-center gap-3">
@@ -169,10 +169,10 @@
                                             <form action="{{ route('admin.platillos.disponibilidad', $p->id) }}" method="POST" class="inline-flex items-center">
                                                 @csrf
                                                 @method('PATCH')
-
+                                                
                                                 @if($p->disponible)
-                                                    <button type="submit"
-                                                            name="disponible"
+                                                    <button type="submit" 
+                                                            name="disponible" 
                                                             value="0"
                                                             title="Haz clic para marcar como AGOTADO"
                                                             class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-emerald-100 hover:bg-emerald-200 text-emerald-800 border border-emerald-300 shadow-sm transition-all active:scale-95 cursor-pointer">
@@ -181,8 +181,8 @@
                                                         <span class="material-symbols-outlined text-[16px] text-emerald-600 group-hover:rotate-180 transition-transform">sync</span>
                                                     </button>
                                                 @else
-                                                    <button type="submit"
-                                                            name="disponible"
+                                                    <button type="submit" 
+                                                            name="disponible" 
                                                             value="1"
                                                             title="Haz clic para marcar como DISPONIBLE"
                                                             class="group inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold bg-rose-100 hover:bg-rose-200 text-rose-800 border border-rose-300 shadow-sm transition-all active:scale-95 cursor-pointer">
@@ -195,7 +195,7 @@
                                         </td>
 
                                         <!-- Acciones permitidas -->
-                                        <td class="py-3.5 px-6 text-right">
+                                        <td class="py-3.5 px-6 text-right space-x-2">
                                             <!-- Editar -->
                                             <a href="{{ route('admin.platillos.edit', $p->id) }}"
                                                class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl bg-gray-100 hover:bg-[#283E16] hover:text-white text-gray-700 text-xs font-bold transition-all shadow-sm"
@@ -203,6 +203,16 @@
                                                 <span class="material-symbols-outlined text-[16px]">edit</span>
                                                 <span>Editar</span>
                                             </a>
+
+                                            <!-- Eliminar -->
+                                            <form action="{{ route('admin.platillos.destroy', $p->id) }}" method="POST" class="inline-block"
+                                                  onsubmit="return confirm('¿Seguro que deseas eliminar el platillo \'{{ addslashes($p->nombre) }}\' del menú del día?');">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="p-1.5 text-gray-400 hover:text-rose-600 hover:bg-rose-50 rounded-xl transition-colors" title="Eliminar platillo">
+                                                    <span class="material-symbols-outlined text-[18px]">delete</span>
+                                                </button>
+                                            </form>
                                         </td>
                                     </tr>
                                 @empty
@@ -231,3 +241,4 @@
 
 </body>
 </html>
+

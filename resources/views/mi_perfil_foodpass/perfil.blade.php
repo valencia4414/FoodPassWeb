@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,8 +7,8 @@
     <script>
         (function() {
             try {
-                const theme = localStorage.getItem('theme');
-                if (theme === 'dark' || (!theme && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                const theme = localStorage.getItem('fp_theme');
+                if (theme === 'dark') {
                     document.documentElement.classList.add('dark');
                 } else {
                     document.documentElement.classList.remove('dark');
@@ -25,8 +25,8 @@
                 extend: {
                     colors: {
                         fp: {
-                            dark: '#273517',
-                            light: '#f0ffd8',
+                            dark: '#283E16',
+                            light: '#E8F7D4',
                             orange: '#F97F2D',
                             orangeHover: '#e06d20'
                         }
@@ -42,49 +42,68 @@
         [x-cloak] { display: none !important; }
     </style>
 </head>
-<body class="antialiased bg-[#f0ffd8] dark:bg-[#121f05] text-[#121f05] dark:text-[#f0ffd8] transition-colors duration-300 min-h-screen" x-data="{ modalNotifsCuenta: false }">
+<body class="antialiased bg-[#E8F7D4] dark:bg-[#121f05] text-[#121f05] dark:text-[#E8F7D4] transition-colors duration-300 min-h-screen">
     @include('partials.sidebar')
 
-    <!-- Main Content -->
-    <main class="ml-0 lg:ml-64 min-h-screen p-4 pt-16 sm:p-8 transition-colors duration-300">
+    <main class="ml-64 min-h-screen p-6 md:p-8 transition-colors duration-300">
         <div class="max-w-5xl mx-auto">
 
-            <!-- ── HEADER PERFIL (RF06 y RF15) ── -->
-            <div class="flex flex-col sm:flex-row items-start gap-5 sm:gap-7 mb-8 sm:mb-10">
-                <div class="relative shrink-0">
-                    <div class="w-28 h-28 rounded-2xl overflow-hidden shadow-md border-2 border-white dark:border-white/20 bg-[#273517]">
-                        @if(auth()->user()->foto_perfil)
-                            <img id="avatar-preview" src="{{ asset('storage/' . auth()->user()->foto_perfil) }}" class="w-full h-full object-cover" alt="Avatar"/>
-                        @else
-                            <img id="avatar-preview" src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=F97F2D&color=fff" class="w-full h-full object-cover" alt="Avatar"/>
-                        @endif
+            <div class="flex items-center justify-between mb-6">
+                <h1 class="text-2xl font-extrabold text-[#283E16] dark:text-white">Mi perfil</h1>
+                <span class="text-xs font-bold text-[#5a7a3a] dark:text-emerald-300 bg-white/70 dark:bg-white/10 px-3 py-1.5 rounded-full border border-[#c8e6a0] dark:border-white/10">
+                    FoodPass v2.4
+                </span>
+            </div>
+
+            <!-- HERO -->
+            <div class="bg-[#283E16] rounded-3xl p-6 md:p-8 text-white shadow-xl mb-8 relative overflow-hidden">
+                <div class="flex flex-col md:flex-row items-center md:items-start justify-between gap-6 relative z-10">
+                    <div class="flex flex-col md:flex-row items-center gap-5 text-center md:text-left">
+                        <div class="relative shrink-0">
+                            <div class="w-24 h-24 rounded-full overflow-hidden shadow-lg border-4 border-[#F97F2D] bg-[#F97F2D]">
+                                @if(auth()->user()->foto_perfil)
+                                    <img id="avatar-preview" src="{{ asset('storage/' . auth()->user()->foto_perfil) }}" class="w-full h-full object-cover" alt="Avatar"/>
+                                @else
+                                    <img id="avatar-preview" src="https://ui-avatars.com/api/?name={{ urlencode(auth()->user()->name) }}&background=F97F2D&color=fff&size=128" class="w-full h-full object-cover" alt="Avatar"/>
+                                @endif
+                            </div>
+                            <button type="button" onclick="document.getElementById('foto_perfil').click()" title="Cambiar foto"
+                                    class="absolute bottom-0 right-0 w-8 h-8 bg-[#2F9B34] hover:bg-[#258029] rounded-full flex items-center justify-center text-white shadow-md border-2 border-[#283E16] transition-colors cursor-pointer">
+                                <span class="material-symbols-outlined text-[15px]">photo_camera</span>
+                            </button>
+                        </div>
+
+                        <div>
+                            <h2 class="text-2xl font-extrabold text-white">{{ auth()->user()->name }}</h2>
+                            <p class="text-[#F97F2D] text-sm font-medium mt-0.5">{{ auth()->user()->email }}</p>
+                            <div class="mt-2.5 inline-flex items-center gap-2 bg-[#F97F2D]/20 border border-[#F97F2D]/40 text-[#ffb68e] px-3 py-1 rounded-full text-xs font-bold">
+                                <span class="w-2 h-2 rounded-full bg-[#2F9B34]"></span>
+                                <span>{{ auth()->user()->nombreRolVisible() }}</span>
+                            </div>
+                        </div>
                     </div>
-                    <!-- Botón para subir imagen (RF15) -->
-                    <button type="button" onclick="document.getElementById('foto_perfil').click()" class="absolute -bottom-2 -right-2 w-8 h-8 bg-[#F97F2D] rounded-full flex items-center justify-center text-white shadow-md border-2 border-[#f0ffd8] dark:border-[#121f05] hover:bg-[#e06d20] transition-colors cursor-pointer">
-                        <span class="material-symbols-outlined text-[15px]">photo_camera</span>
-                    </button>
-                </div>
-                <div class="flex-1 pt-1">
-                    <h2 class="text-3xl font-extrabold text-[#121f05] dark:text-white mb-1 transition-colors">{{ auth()->user()->name }}</h2>
-                    <p class="text-[#574237] dark:text-emerald-200/80 text-sm mb-2 transition-colors">{{ auth()->user()->email }}</p>
-                    <div class="flex items-center gap-3 mb-2 flex-wrap">
-                        <span class="bg-[#e2f4c8] dark:bg-emerald-950/70 text-[#006e16] dark:text-emerald-300 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider border border-emerald-500/20">
-                            {{ auth()->user()->nombreRolVisible() }}
-                        </span>
-                        <span class="text-xs text-gray-500 dark:text-gray-400 font-medium">
-                            Miembro desde: {{ auth()->user()->created_at ? ucfirst(auth()->user()->created_at->translatedFormat('F Y')) : 'Reciente' }}
-                        </span>
+
+                    <!-- 3 Contadores: CANJES | ESTADO | FICHA -->
+                    <div class="grid grid-cols-3 gap-4 md:gap-6 bg-white/5 border border-white/10 rounded-2xl px-6 py-4 w-full md:w-auto text-center">
+                        <div>
+                            <p class="text-2xl font-extrabold text-white">{{ auth()->user()->canjes()->count() }}</p>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-white/50 mt-0.5">Canjes</p>
+                        </div>
+                        <div class="border-x border-white/10 px-4">
+                            <p class="text-lg font-extrabold text-[#4ade80]">{{ auth()->user()->activo ? 'Activo' : 'Inactivo' }}</p>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-white/50 mt-1">Estado</p>
+                        </div>
+                        <div>
+                            <p class="text-lg font-extrabold text-[#F97F2D]">{{ auth()->user()->ficha ?: '—' }}</p>
+                            <p class="text-[10px] font-bold uppercase tracking-wider text-white/50 mt-1">Ficha</p>
+                        </div>
                     </div>
-                    @if(auth()->user()->fecha_renovacion_membresia)
-                    <p class="text-xs text-gray-500 dark:text-gray-400 font-medium">Renovación: {{ \Carbon\Carbon::parse(auth()->user()->fecha_renovacion_membresia)->format('d/m/Y') }}</p>
-                    @endif
                 </div>
             </div>
 
-            <!-- ── GRID CONTENIDO ── -->
             <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
 
-                <!-- COLUMNA FORMULARIO (RF15) -->
+                <!-- FORMULARIO -->
                 <div class="lg:col-span-2">
                     <div class="bg-white dark:bg-[#1b2711] rounded-2xl p-7 shadow-sm border border-gray-100 dark:border-white/10 transition-colors">
                         <h3 class="text-lg font-bold text-[#121f05] dark:text-white mb-6 flex items-center gap-2">
@@ -96,11 +115,9 @@
                             @csrf
                             @method('PUT')
 
-                            <!-- Input oculto para la foto -->
                             <input type="file" name="foto_perfil" id="foto_perfil" class="hidden" accept="image/*" onchange="previewImage(event)">
 
                             <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
-                                <!-- Nombre -->
                                 <div class="space-y-1">
                                     <label for="name" class="block text-[11px] font-bold uppercase tracking-widest text-[#574237] dark:text-emerald-200/90">Nombre Completo</label>
                                     <input type="text" name="name" id="name" value="{{ old('name', auth()->user()->name) }}" placeholder="Ej: Juan Pérez"
@@ -109,7 +126,6 @@
                                     @error('name') <p class="text-red-500 text-[10px] mt-1">{{ $message }}</p> @enderror
                                 </div>
 
-                                <!-- Email -->
                                 <div class="space-y-1">
                                     <label for="email" class="block text-[11px] font-bold uppercase tracking-widest text-[#574237] dark:text-emerald-200/90">Correo Electrónico</label>
                                     <input type="email" name="email" id="email" value="{{ old('email', auth()->user()->email) }}" placeholder="usuario@foodpass.com"
@@ -118,35 +134,14 @@
                                     @error('email') <p class="text-red-500 text-[10px] mt-1">{{ $message }}</p> @enderror
                                 </div>
 
-                                <!-- Teléfono -->
-                                <div class="space-y-1">
-                                    <label for="telefono" class="block text-[11px] font-bold uppercase tracking-widest text-[#574237] dark:text-emerald-200/90">Teléfono</label>
-                                    <input type="text" name="telefono" id="telefono" value="{{ old('telefono', auth()->user()->telefono) }}" placeholder="+57 300 000 0000"
-                                           class="w-full bg-gray-50 dark:bg-[#253418] border-gray-200 dark:border-white/15 text-gray-900 dark:text-white rounded-xl text-sm focus:ring-[#F97F2D] focus:border-[#F97F2D] transition-colors">
-                                </div>
-
-                                <!-- Idioma Preferido -->
-                                <div class="space-y-1">
-                                    <label for="idioma_preferido" class="block text-[11px] font-bold uppercase tracking-widest text-[#574237] dark:text-emerald-200/90">{{ __('Idioma Preferido') }}</label>
-                                    <select name="idioma_preferido" id="idioma_preferido" class="w-full bg-gray-50 dark:bg-[#253418] border-gray-200 dark:border-white/15 text-gray-900 dark:text-white rounded-xl text-sm focus:ring-[#F97F2D] focus:border-[#F97F2D] transition-colors">
-                                        <option value="es" {{ auth()->user()->idioma_preferido == 'es' ? 'selected' : '' }}>Español</option>
-                                        <option value="en" {{ auth()->user()->idioma_preferido == 'en' ? 'selected' : '' }}>English</option>
-                                    </select>
-                                </div>
-
-                                <!-- Dirección -->
+                                <!-- Ficha (solo lectura) -->
                                 <div class="space-y-1 md:col-span-2">
-                                    <label for="direccion" class="block text-[11px] font-bold uppercase tracking-widest text-[#574237] dark:text-emerald-200/90">Dirección</label>
-                                    <input type="text" name="direccion" id="direccion" value="{{ old('direccion', auth()->user()->direccion) }}" placeholder="Ej: Calle 123 #45-67"
-                                           class="w-full bg-gray-50 dark:bg-[#253418] border-gray-200 dark:border-white/15 text-gray-900 dark:text-white rounded-xl text-sm focus:ring-[#F97F2D] focus:border-[#F97F2D] transition-colors">
-                                </div>
-
-                                <!-- Contraseña -->
-                                <div class="space-y-1 md:col-span-2">
-                                    <label for="password" class="block text-[11px] font-bold uppercase tracking-widest text-[#574237] dark:text-emerald-200/90">Nueva Contraseña (Opcional)</label>
-                                    <input type="password" name="password" id="password" placeholder="Mínimo 8 caracteres para cambiar"
-                                           class="w-full bg-gray-50 dark:bg-[#253418] border-gray-200 dark:border-white/15 text-gray-900 dark:text-white rounded-xl text-sm focus:ring-[#F97F2D] focus:border-[#F97F2D] transition-colors @error('password') border-red-500 @enderror">
-                                    @error('password') <p class="text-red-500 text-[10px] mt-1">{{ $message }}</p> @enderror
+                                    <label class="block text-[11px] font-bold uppercase tracking-widest text-[#574237] dark:text-emerald-200/90">Ficha del Curso</label>
+                                    <div class="w-full bg-[#EBF7D8] dark:bg-[#253418] border border-[#d5eac0] dark:border-white/15 text-[#283E16] dark:text-white rounded-xl text-sm font-bold px-3 py-2 flex items-center gap-2">
+                                        <span class="material-symbols-outlined text-[#F97F2D] text-[18px]">school</span>
+                                        <span>{{ auth()->user()->ficha ?: 'No registrada' }}</span>
+                                    </div>
+                                    <p class="text-[10px] text-gray-400 mt-1">La ficha solo puede ser modificada por coordinación.</p>
                                 </div>
                             </div>
 
@@ -163,7 +158,13 @@
                 <!-- COLUMNA DERECHA -->
                 <div class="space-y-5">
 
-                    <!-- ── SELECTOR DE TEMA / MODO OSCURO (Requerimiento) ── -->
+                    <!-- Botón Configuración de Seguridad -->
+                    <a href="{{ route('perfil.seguridad') }}" class="w-full bg-[#283E16] hover:bg-black text-white rounded-xl p-4 shadow-sm flex items-center justify-center gap-2 transition-colors">
+                        <span class="material-symbols-outlined text-[20px]">security</span>
+                        <span class="font-bold text-sm">Configuración de Seguridad</span>
+                    </a>
+
+                    <!-- Modo oscuro -->
                     <div class="bg-white dark:bg-[#1b2711] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-white/10 transition-colors"
                          x-data="{
                             isDark: document.documentElement.classList.contains('dark'),
@@ -172,11 +173,11 @@
                                 if (this.isDark) {
                                     document.documentElement.classList.add('dark');
                                     document.documentElement.classList.remove('light');
-                                    localStorage.setItem('theme', 'dark');
+                                    localStorage.setItem('fp_theme', 'dark');
                                 } else {
                                     document.documentElement.classList.remove('dark');
                                     document.documentElement.classList.add('light');
-                                    localStorage.setItem('theme', 'light');
+                                    localStorage.setItem('fp_theme', 'light');
                                 }
                                 window.dispatchEvent(new CustomEvent('theme-changed', { detail: { dark: this.isDark } }));
                             }
@@ -193,8 +194,6 @@
                                 <h4 class="text-sm font-bold text-[#121f05] dark:text-white" x-text="isDark ? 'Modo Oscuro Activo' : 'Modo Claro Activo'"></h4>
                                 <p class="text-xs text-gray-500 dark:text-gray-400 mt-0.5">Alterna el tema visual de la aplicación.</p>
                             </div>
-
-                            <!-- Interruptor Toggle Switch -->
                             <button type="button" @click="toggleTheme()"
                                     class="relative inline-flex h-7 w-14 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none"
                                     :class="isDark ? 'bg-[#F97F2D]' : 'bg-gray-300 dark:bg-gray-700'"
@@ -208,7 +207,6 @@
                             </button>
                         </div>
 
-                        <!-- Botones de selección rápida -->
                         <div class="grid grid-cols-2 gap-2 mt-4 pt-3 border-t border-gray-100 dark:border-white/10">
                             <button type="button" @click="if (isDark) toggleTheme()"
                                     class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all border cursor-pointer"
@@ -218,27 +216,22 @@
                             </button>
                             <button type="button" @click="if (!isDark) toggleTheme()"
                                     class="flex items-center justify-center gap-1.5 py-2 px-3 rounded-xl text-xs font-bold transition-all border cursor-pointer"
-                                    :class="isDark ? 'bg-[#273517] text-white border-[#F97F2D] shadow-sm' : 'bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-400 border-transparent hover:bg-gray-100 dark:hover:bg-white/10'">
+                                    :class="isDark ? 'bg-[#283E16] text-white border-[#F97F2D] shadow-sm' : 'bg-gray-50 dark:bg-white/5 text-gray-600 dark:text-gray-400 border-transparent hover:bg-gray-100 dark:hover:bg-white/10'">
                                 <span class="material-symbols-outlined text-[16px]">dark_mode</span>
                                 <span>Oscuro</span>
                             </button>
                         </div>
                     </div>
 
-                    <!-- Pedidos Totales -->
-                    <div class="bg-white dark:bg-[#1b2711] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-white/10 transition-colors">
-                        <span class="text-[10px] font-bold text-[#574237] dark:text-emerald-300 uppercase tracking-widest">PEDIDOS TOTALES</span>
-                        <p class="text-4xl font-extrabold text-[#121f05] dark:text-white mt-1">{{ auth()->user()->pedidos()->count() }}</p>
-                    </div>
-
-                    <!-- Notificaciones de Cuenta -->
-                    <div class="bg-white dark:bg-[#1b2711] rounded-2xl p-6 shadow-sm border border-gray-100 dark:border-white/10 transition-colors">
-                        <span class="text-[10px] font-bold text-[#574237] dark:text-emerald-300 uppercase tracking-widest block mb-1">NOTIFICACIONES DE CUENTA</span>
-                        <p class="text-xs text-gray-500 dark:text-gray-400 mb-4">Consulta las novedades y alertas de tu cuenta.</p>
-                        <button @click="modalNotifsCuenta = true" type="button" class="w-full bg-[#F97F2D] hover:bg-[#e06d20] text-white font-bold py-3 px-4 rounded-xl text-xs flex items-center justify-center gap-2 shadow-md transition-all cursor-pointer">
-                            <span class="material-symbols-outlined text-[18px]">notifications</span>
-                            <span>Ver Notificaciones ({{ auth()->user()->unreadNotifications->count() }})</span>
-                        </button>
+                    <!-- Ficha del Aprendiz -->
+                    <div class="bg-[#283E16] dark:bg-[#1b2711] rounded-2xl p-6 text-white shadow-md border border-transparent dark:border-white/10">
+                        <span class="text-[10px] font-bold text-white/60 uppercase tracking-widest">FICHA DEL APRENDIZ</span>
+                        <p class="text-3xl font-extrabold mt-1 text-[#F97F2D]">{{ auth()->user()->ficha ?: 'Sin asignar' }}</p>
+                        <p class="text-xs text-white/70 mt-1 font-semibold">{{ auth()->user()->nombreRolVisible() }}</p>
+                        <p class="text-[10px] text-white/50 mt-2 flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[14px]">badge</span>
+                            Doc: {{ auth()->user()->documento ?? 'No registrado' }}
+                        </p>
                     </div>
                 </div>
 
@@ -246,66 +239,6 @@
         </div>
     </main>
 
-    <!-- ── POP-UP MODAL: NOTIFICACIONES DE CUENTA ── -->
-    <div x-show="modalNotifsCuenta" x-cloak class="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-sm p-4" x-transition>
-        <div class="bg-white dark:bg-[#1b2711] text-gray-900 dark:text-white rounded-3xl max-w-lg w-full p-6 shadow-2xl relative max-h-[85vh] overflow-y-auto border border-gray-100 dark:border-white/10" @click.away="modalNotifsCuenta = false">
-            <div class="flex items-center justify-between mb-4 pb-3 border-b border-gray-100 dark:border-white/10">
-                <div class="flex items-center gap-3">
-                    <div class="w-10 h-10 bg-orange-100 dark:bg-orange-950/60 text-[#F97F2D] rounded-xl flex items-center justify-center">
-                        <span class="material-symbols-outlined">notifications_active</span>
-                    </div>
-                    <div>
-                        <h3 class="font-bold text-lg text-gray-900 dark:text-white">Notificaciones de Cuenta</h3>
-                        <p class="text-xs text-gray-500 dark:text-gray-400">Novedades y alertas de tu cuenta</p>
-                    </div>
-                </div>
-                <button @click="modalNotifsCuenta = false" class="text-gray-400 hover:text-black dark:hover:text-white cursor-pointer">
-                    <span class="material-symbols-outlined">close</span>
-                </button>
-            </div>
-
-            <div class="divide-y divide-gray-100 dark:divide-white/10 space-y-1">
-                @forelse(auth()->user()->notifications()->latest()->take(10)->get() as $notification)
-                    <div class="py-3.5 flex items-start gap-3 p-2 rounded-xl transition-colors {{ empty($notification->read_at) ? 'bg-orange-50/30 dark:bg-white/5' : '' }}">
-                        <div class="w-9 h-9 rounded-full bg-blue-100 dark:bg-blue-950/60 text-blue-600 dark:text-blue-400 flex items-center justify-center shrink-0 text-sm mt-0.5">
-                            <span class="material-symbols-outlined text-[18px]">notifications</span>
-                        </div>
-                        <div class="flex-1 min-w-0">
-                            <p class="text-xs text-gray-700 dark:text-gray-300 mt-0.5">{{ $notification->data['message'] ?? 'Tienes una nueva actualización.' }}</p>
-                            <span class="text-[10px] text-gray-400 mt-1 block">{{ $notification->created_at->diffForHumans() }}</span>
-                        </div>
-                        @if(empty($notification->read_at))
-                            <form method="POST" action="{{ route('notifications.read', $notification->id) }}">
-                                @csrf
-                                <button type="submit" class="text-[10px] font-bold text-[#F97F2D]">{{ __('Leída') }}</button>
-                            </form>
-                        @endif
-                    </div>
-                @empty
-                    <div class="py-8 text-center text-gray-400">
-                        <span class="material-symbols-outlined text-[28px]">notifications_off</span>
-                        <p class="text-sm">{{ __('No tienes notificaciones') }}</p>
-                    </div>
-                @endforelse
-            </div>
-
-            <div class="pt-4 border-t border-gray-100 dark:border-white/10 text-right mt-2">
-                <div class="flex justify-between gap-3">
-                    @if(auth()->user()->unreadNotifications->count())
-                        <form method="POST" action="{{ route('notifications.read-all') }}">
-                            @csrf
-                            <button type="submit" class="px-4 py-2.5 bg-orange-50 dark:bg-white/10 text-[#F97F2D] font-bold rounded-xl text-xs">{{ __('Marcar todas como leídas') }}</button>
-                        </form>
-                    @endif
-                    <button @click="modalNotifsCuenta = false" class="ml-auto px-6 py-2.5 bg-gray-100 dark:bg-white/10 hover:bg-gray-200 dark:hover:bg-white/20 text-gray-700 dark:text-white font-bold rounded-xl text-xs transition-colors cursor-pointer">
-                        Entendido
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Script de Preview de Imagen y Validación -->
     <script>
         function previewImage(event) {
             const input = event.target;
@@ -322,7 +255,6 @@
             let hasErrors = false;
             const nameInput = document.getElementById('name');
             const emailInput = document.getElementById('email');
-
             const errorName = document.getElementById('error-name');
             const errorEmail = document.getElementById('error-email');
 

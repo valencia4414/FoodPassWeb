@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -10,27 +10,27 @@
             darkMode: "class"
         }
     </script>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
-        body { font-family: 'Poppins', sans-serif; background-color: #F8F9FA; color: #1E293B; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #E8F7D4; color: #121f05; }
     </style>
 </head>
 <body class="flex h-screen overflow-hidden">
 
     @include('partials.sidebar')
 
-    <div class="ml-0 lg:ml-64 flex-1 flex flex-col h-screen overflow-hidden">
-
+    <div class="ml-64 flex-1 flex flex-col h-screen overflow-hidden">
+        
         <!-- Header -->
-        <header class="min-h-16 bg-white border-b border-gray-200 flex flex-col sm:flex-row sm:items-center justify-between gap-3 px-4 sm:px-8 py-3 shrink-0 z-10 shadow-sm">
+        <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0 z-10 shadow-sm">
             <div class="flex items-center gap-3">
-                <span class="px-3 py-1 rounded-full bg-[#283618] text-white text-xs font-bold uppercase tracking-wider">Administración</span>
-                <h1 class="text-base font-bold text-[#283618]">Pedidos Registrados en la Cafetería</h1>
+                <span class="px-3 py-1 rounded-full bg-[#283E16] text-white text-xs font-bold uppercase tracking-wider">Administración</span>
+                <h1 class="text-base font-bold text-[#283E16]">Pedidos Registrados en la Cafetería</h1>
             </div>
 
-            <div class="flex items-center gap-2 overflow-x-auto max-w-full pb-1">
-                <a href="{{ route('admin.pedidos') }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ !$estado ? 'bg-[#283618] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">Todos</a>
+            <div class="flex items-center gap-2">
+                <a href="{{ route('admin.pedidos') }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ !$estado ? 'bg-[#283E16] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">Todos</a>
                 <a href="{{ route('admin.pedidos', ['estado' => 'pendiente']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ strtolower((string)$estado) === 'pendiente' ? 'bg-[#F97F2D] text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">Pendientes</a>
                 <a href="{{ route('admin.pedidos', ['estado' => 'preparacion']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ in_array(strtolower((string)$estado), ['preparacion', 'en_preparacion']) ? 'bg-amber-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">En preparación</a>
                 <a href="{{ route('admin.pedidos', ['estado' => 'entregado']) }}" class="px-3 py-1.5 rounded-xl text-xs font-bold {{ strtolower((string)$estado) === 'entregado' ? 'bg-emerald-600 text-white' : 'bg-gray-100 text-gray-700 hover:bg-gray-200' }}">Entregados</a>
@@ -51,12 +51,14 @@
 
                 <div class="bg-white rounded-3xl shadow-sm border border-gray-100 overflow-hidden">
                     <div class="overflow-x-auto">
-                        <table class="w-full min-w-[760px] text-left border-collapse text-xs">
+                        <table class="w-full text-left border-collapse text-xs">
                             <thead>
                                 <tr class="bg-gray-50 text-gray-500 uppercase border-b border-gray-200 text-[11px]">
                                     <th class="py-3.5 px-6 font-bold">No. Pedido</th>
                                     <th class="py-3.5 px-6 font-bold">Cliente / Correo</th>
                                     <th class="py-3.5 px-6 font-bold">Fecha / Hora</th>
+                                    <th class="py-3.5 px-6 font-bold">Total</th>
+                                    <th class="py-3.5 px-6 font-bold">Medio de Pago</th>
                                     <th class="py-3.5 px-6 font-bold">Estado Actual</th>
                                     <th class="py-3.5 px-6 font-bold text-right">Cambiar Estado</th>
                                 </tr>
@@ -67,7 +69,6 @@
                                         $estadoNormalizado = strtolower(str_replace(' ', '_', (string)$p->estado));
                                         $badges = [
                                             'pendiente'      => 'bg-amber-100 text-amber-800',
-                                            'preparacion'    => 'bg-orange-100 text-orange-800',
                                             'en_preparacion' => 'bg-orange-100 text-orange-800',
                                             'listo'          => 'bg-blue-100 text-blue-800',
                                             'entregado'      => 'bg-emerald-100 text-emerald-800',
@@ -85,6 +86,12 @@
                                         <td class="py-3.5 px-6 text-gray-600">
                                             {{ $p->created_at ? \Carbon\Carbon::parse($p->created_at)->format('d/m/Y H:i') : ($p->fecha_pedido ? \Carbon\Carbon::parse($p->fecha_pedido)->format('d/m/Y H:i') : 'N/A') }}
                                         </td>
+                                        <td class="py-3.5 px-6 font-extrabold text-[#F97F2D] text-sm">
+                                            ${{ number_format($p->total, 0, ',', '.') }} COP
+                                        </td>
+                                        <td class="py-3.5 px-6 uppercase font-bold text-gray-700">
+                                            {{ $p->metodo_pago ?? 'Nequi' }}
+                                        </td>
                                         <td class="py-3.5 px-6">
                                             <span class="px-2.5 py-1 rounded-full text-[10px] font-extrabold uppercase {{ $badges[$estadoNormalizado] ?? 'bg-gray-100 text-gray-800' }}">
                                                 {{ $p->estado }}
@@ -93,7 +100,6 @@
                                         <td class="py-3.5 px-6 text-right">
                                             <form action="{{ route('admin.pedidos.estado', $p->id) }}" method="POST" class="inline-flex items-center gap-1.5">
                                                 @csrf
-                                                @method('PATCH')
                                                 <select name="estado" onchange="this.form.submit()" class="text-xs px-2.5 py-1.5 rounded-xl border border-gray-300 bg-white font-medium focus:outline-none focus:border-[#F97F2D] shadow-sm">
                                                     <option value="pendiente" {{ $estadoNormalizado === 'pendiente' ? 'selected' : '' }}>Pendiente</option>
                                                     <option value="preparacion" {{ in_array($estadoNormalizado, ['preparacion', 'en_preparacion']) ? 'selected' : '' }}>En preparación</option>
@@ -105,7 +111,7 @@
                                     </tr>
                                 @empty
                                     <tr>
-                                        <td colspan="5" class="py-12 text-center text-gray-400">
+                                        <td colspan="7" class="py-12 text-center text-gray-400">
                                             No hay pedidos registrados en este momento.
                                         </td>
                                     </tr>
@@ -127,3 +133,4 @@
 
 </body>
 </html>
+

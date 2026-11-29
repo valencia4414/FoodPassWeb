@@ -12,14 +12,14 @@
         h1, h2 { font-family: 'Plus Jakarta Sans', sans-serif; }
     </style>
 </head>
-<body class="bg-[#f0ffd8] flex items-center justify-center h-screen">
+<body class="bg-[#E8F7D4] flex items-center justify-center h-screen">
     <div class="text-center p-8 bg-white rounded-3xl shadow-xl max-w-md w-full border border-gray-100 relative overflow-hidden">
         <div class="absolute top-0 right-0 w-32 h-32 bg-[#F97F2D] rounded-bl-[100px] opacity-10"></div>
-        <div class="absolute bottom-0 left-0 w-32 h-32 bg-[#273517] rounded-tr-[100px] opacity-10"></div>
+        <div class="absolute bottom-0 left-0 w-32 h-32 bg-[#283E16] rounded-tr-[100px] opacity-10"></div>
         
         <div class="relative z-10">
             <span class="material-symbols-outlined text-[80px] text-[#F97F2D] mb-4">gpp_bad</span>
-            <h1 class="text-6xl font-extrabold text-[#273517] mb-2">403</h1>
+            <h1 class="text-6xl font-extrabold text-[#283E16] mb-2">403</h1>
             <h2 class="text-2xl font-bold text-gray-800 mb-3">Acceso Denegado</h2>
             <p class="text-gray-500 mb-8 text-sm">No tienes permiso para ver esta página. Por favor contacta a soporte si crees que es un error.</p>
             

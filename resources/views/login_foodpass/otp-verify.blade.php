@@ -12,18 +12,18 @@
         theme: {
           extend: {
             "colors": {
-                    "surface": "#f0ffd8",
-                    "surface-container-low": "#e8facd",
+                    "surface": "#E8F7D4",
+                    "surface-container-low": "#EBF7D8",
                     "on-primary-container": "#5f2700",
                     "primary": "#9b4500",
-                    "surface-container": "#e2f4c8",
-                    "background": "#f0ffd8",
+                    "surface-container": "#DCF0C2",
+                    "background": "#E8F7D4",
                     "on-background": "#121f05",
                     "tertiary": "#006e16",
                     "error": "#ba1a1a",
                     "error-container": "#ffdad6",
                     "primary-container": "#f97f2d",
-                    "inverse-surface": "#273517",
+                    "inverse-surface": "#283E16",
                     "surface-container-lowest": "#ffffff",
                     "on-surface-variant": "#574237",
                     "tertiary-container": "#4cb64b",
@@ -58,7 +58,7 @@
             font-size: 1.5rem;
             font-weight: 700;
             border-radius: 0.75rem;
-            background: #e2f4c8;
+            background: #DCF0C2;
             border: 2px solid transparent;
             outline: none;
             transition: border-color 0.15s;

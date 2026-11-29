@@ -5,6 +5,7 @@ use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\OtpController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\GoogleAuthController;
+use App\Http\Controllers\Auth\PasswordResetController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\HistorialController;
 use App\Http\Controllers\MenuDigitalController;
@@ -20,190 +21,106 @@ use App\Http\Controllers\Admin\AdminBeneficiariosController;
 use Illuminate\Foundation\Auth\EmailVerificationRequest;
 use Illuminate\Http\Request;
 
-// Redirigir raíz al login
 Route::get('/', function () {
     return redirect()->route('login');
 });
 
-// Rutas públicas (solo para no autenticados)
 Route::middleware('guest')->group(function () {
-    Route::get('/login', [LoginController::class, 'showLogin'])
-        ->name('login');
+    Route::get('/login', [LoginController::class, 'showLogin'])->name('login');
+    Route::post('/login', [LoginController::class, 'login'])->name('login.post');
 
-    Route::post('/login', [LoginController::class, 'login'])
-        ->name('login.post');
+    Route::get('/register', [RegisterController::class, 'showRegister'])->name('register');
+    Route::post('/register', [RegisterController::class, 'register'])->name('register.post');
+    Route::post('/auth/register', [RegisterController::class, 'register'])->name('auth.register');
+    Route::post('/api/register', [RegisterController::class, 'register'])->name('api.register');
 
-    Route::get('/register', [RegisterController::class, 'showRegister'])
-        ->name('register');
+    Route::get('/otp/verify', [OtpController::class, 'show'])->name('otp.verify');
+    Route::post('/otp/verify', [OtpController::class, 'verify'])->name('otp.verify.post');
+    Route::post('/otp/resend', [OtpController::class, 'resend'])->name('otp.resend');
 
-    Route::post('/register', [RegisterController::class, 'register'])
-        ->name('register.post');
+    Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])->name('auth.google');
+    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])->name('auth.google.callback');
+    Route::post('/auth/google/vincular', [GoogleAuthController::class, 'vincularDirecto'])->name('auth.google.vincular');
 
-    // RF21 — Verificación OTP (MFA para admins)
-    Route::get('/otp/verify', [OtpController::class, 'show'])
-        ->name('otp.verify');
-    Route::post('/otp/verify', [OtpController::class, 'verify'])
-        ->name('otp.verify.post');
-    Route::post('/otp/resend', [OtpController::class, 'resend'])
-        ->name('otp.resend');
-
-    // --- Autenticación y Vinculación con Google ---
-    Route::get('/auth/google', [GoogleAuthController::class, 'redirect'])
-        ->name('auth.google');
-    Route::get('/auth/google/callback', [GoogleAuthController::class, 'callback'])
-        ->name('auth.google.callback');
-    Route::post('/auth/google/vincular', [GoogleAuthController::class, 'vincularDirecto'])
-        ->name('auth.google.vincular');
-
-    // --- Rutas públicas de Recuperación de Contraseña ---
     Route::get('/forgot-password', function () {
         if (view()->exists('login_foodpass.forgot-password')) {
             return view('login_foodpass.forgot-password');
         }
-
         return view('auth.forgot-password');
     })->name('password.request');
 
-    Route::post('/forgot-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'store'])
-        ->name('password.email');
+    Route::post('/forgot-password', [PasswordResetController::class, 'store'])->name('password.email');
 
     Route::get('/reset-password/{token}', function ($token) {
-        return view('auth.reset-password', ['token' => $token]);
+        return view('login_foodpass.reset-password', ['token' => $token]);
     })->name('password.reset');
 
-    Route::post('/reset-password', [\App\Http\Controllers\Auth\PasswordResetController::class, 'update'])
-        ->name('password.update');
+    Route::post('/reset-password', [PasswordResetController::class, 'update'])->name('password.update');
 });
 
-// Logout
-Route::post('/logout', [LoginController::class, 'logout'])
-    ->name('logout');
+Route::post('/logout', [LoginController::class, 'logout'])->name('logout');
 
 Route::get('/privacidad', function () {
     return view('privacidad');
 })->name('privacidad');
 
-// Rutas protegidas
 Route::middleware('auth')->group(function () {
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
-    Route::get('/dashboard', [DashboardController::class, 'index'])
-        ->name('dashboard');
+    Route::get('/historial', [HistorialController::class, 'index'])->name('historial');
+    Route::get('/historial/canjes', [HistorialController::class, 'canjes'])->name('historial.canjes');
 
-    // --- RF05: Historial ---
-    Route::get('/historial', [HistorialController::class, 'index'])
-        ->name('historial');
+    Route::get('/menu-digital', [MenuDigitalController::class, 'index'])->name('menu-digital');
+    Route::post('/menu-digital/pedido', [PedidoController::class, 'storeWeb'])->name('pedido.store.web');
 
-    // --- RF16: Historial de canjes ---
-    Route::get('/historial/canjes', [HistorialController::class, 'canjes'])
-        ->name('historial.canjes');
+    // RUTAS DE PERFIL Y SEGURIDAD (Aquí estaban las que faltaban)
+    Route::get('/perfil', [PerfilController::class, 'index'])->name('perfil');
+    Route::put('/perfil', [PerfilController::class, 'update'])->name('perfil.update');
+    Route::put('/perfil/password', [PerfilController::class, 'updatePassword'])->name('perfil.password');
+    
+    Route::get('/perfil/seguridad', [PerfilController::class, 'seguridad'])->name('perfil.seguridad');
+    Route::get('/perfil/sesiones', [PerfilController::class, 'sesiones'])->name('perfil.sesiones');
+    Route::get('/perfil/historial', [PerfilController::class, 'historialInicios'])->name('perfil.historial');
+    
+    Route::get('/perfil/ayuda', [PerfilController::class, 'ayuda'])->name('perfil.ayuda');
+    Route::get('/perfil/soporte', [PerfilController::class, 'soporte'])->name('perfil.soporte');
+    
+    Route::delete('/usuarios/mi-cuenta', [CuentaController::class, 'destroy'])->name('cuenta.destroy');
 
-    Route::get('/historial/{id}', [HistorialController::class, 'show'])
-        ->name('historial.show');
+    Route::get('/canje', [CanjeController::class, 'index'])->name('canje');
+    Route::post('/canje', [CanjeController::class, 'store'])->name('canje.store');
+    Route::post('/canje/validar', [CanjeController::class, 'validar'])->name('canje.validar');
 
-    // Menú digital
-    Route::get('/menu-digital', [MenuDigitalController::class, 'index'])
-        ->name('menu-digital');
+    Route::get('/harvest-ledger', [HarvestLedgerController::class, 'index'])->name('harvest-ledger');
 
-    // Perfil
-    Route::get('/perfil', [PerfilController::class, 'index'])
-        ->name('perfil');
+    Route::get('/soporte', [TicketController::class, 'index'])->name('soporte.index');
+    Route::post('/soporte', [TicketController::class, 'store'])->name('soporte.store');
+    Route::get('/soporte/{id}', [TicketController::class, 'show'])->name('soporte.show');
+    Route::post('/soporte/{id}/responder', [TicketController::class, 'responder'])->name('soporte.responder');
+    Route::patch('/soporte/{id}/estado', [TicketController::class, 'cambiarEstado'])->name('soporte.estado');
 
-    Route::put('/perfil', [PerfilController::class, 'update'])
-        ->name('perfil.update');
-
-    Route::post('/notificaciones/leer-todas', function (Request $request) {
-        $request->user()->unreadNotifications()->update(['read_at' => now()]);
-
-        return back()->with('success', 'Notificaciones marcadas como leídas.');
-    })->name('notifications.read-all');
-
-    Route::post('/notificaciones/{id}/leer', function (Request $request, string $id) {
-        $notification = $request->user()->notifications()->findOrFail($id);
-        $notification->markAsRead();
-
-        return back();
-    })->name('notifications.read');
-
-    Route::delete('/usuarios/mi-cuenta', [CuentaController::class, 'destroy'])
-        ->name('cuenta.destroy');
-
-    // --- RF04: Canje y Beneficio SENA (QR ilimitado, expira a medianoche) ---
-    Route::get('/canje', [CanjeController::class, 'index'])
-        ->name('canje');
-
-    Route::post('/canje', [CanjeController::class, 'store'])
-        ->name('canje.store');
-
-    // Envío del código QR activo por correo (RF04 y Solicitud Aprendiz)
-    Route::post('/canje/enviar-correo', [CanjeController::class, 'enviarQrCorreo'])
-        ->name('canje.enviar-correo');
-
-    // Endpoint de validación de QR (para cajeros/operadores)
-    Route::post('/canje/validar', [CanjeController::class, 'validar'])
-        ->middleware('role:admin,restaurante,operador_restaurante')
-        ->name('canje.validar');
-
-    // Harvest Ledger
-    Route::get('/harvest-ledger', [HarvestLedgerController::class, 'index'])
-        ->name('harvest-ledger');
-
-    // --- Tareas 103-105: Módulo de Soporte (Tickets) ---
-    Route::get('/soporte', [TicketController::class, 'index'])
-        ->name('soporte.index');
-
-    Route::post('/soporte', [TicketController::class, 'store'])
-        ->name('soporte.store');
-
-    Route::get('/soporte/{id}', [TicketController::class, 'show'])
-        ->name('soporte.show');
-
-    Route::post('/soporte/{id}/responder', [TicketController::class, 'responder'])
-        ->name('soporte.responder');
-
-    Route::patch('/soporte/{id}/estado', [TicketController::class, 'cambiarEstado'])
-        ->name('soporte.estado');
-
-    // --- Tarea 108: Rutas de Verificación de Correo ---
     Route::get('/email/verify', function () {
         return view('auth.verify-email');
     })->name('verification.notice');
 
     Route::get('/email/verify/{id}/{hash}', function (EmailVerificationRequest $request) {
         $request->fulfill();
-
-        return redirect('/dashboard')
-            ->with('success', '¡Correo verificado con éxito!');
+        return redirect('/dashboard')->with('success', '¡Correo verificado con éxito!');
     })->middleware('signed')->name('verification.verify');
 
     Route::post('/email/verification-notification', function (Request $request) {
         $request->user()->sendEmailVerificationNotification();
-
-        return back()->with(
-            'message',
-            '¡Te hemos enviado un nuevo enlace de verificación!'
-        );
+        return back()->with('message', '¡Te hemos enviado un nuevo enlace de verificación!');
     })->middleware('throttle:6,1')->name('verification.send');
 
-    // ── RF04/RF05/RF06 – Administración de Restaurantes y Platillos ──
     Route::prefix('admin')
         ->name('admin.')
         ->middleware('role:admin,restaurante,operador_restaurante')
         ->group(function () {
-
-            // CRUD Restaurantes
             Route::resource('restaurantes', RestauranteController::class);
+            Route::resource('platillos', PlatilloController::class);
+            Route::patch('platillos/{platillo}/disponibilidad', [PlatilloController::class, 'toggleDisponibilidad'])->name('platillos.disponibilidad');
 
-            // Consulta y edición de platillos del menú actual
-            Route::resource('platillos', PlatilloController::class)
-                ->only(['index', 'create', 'store', 'edit', 'update']);
-
-            // RF06 – Toggle disponibilidad
-            Route::patch(
-                'platillos/{platillo}/disponibilidad',
-                [PlatilloController::class, 'toggleDisponibilidad']
-            )->name('platillos.disponibilidad');
-
-            // --- Padrón Oficial de Beneficiarios SENA ---
             Route::get('beneficiarios', [AdminBeneficiariosController::class, 'index'])->name('beneficiarios');
             Route::post('beneficiarios', [AdminBeneficiariosController::class, 'store'])->name('beneficiarios.store');
             Route::post('beneficiarios/subir-archivo', [AdminBeneficiariosController::class, 'subirArchivo'])->name('beneficiarios.subir');
@@ -211,21 +128,7 @@ Route::middleware('auth')->group(function () {
             Route::match(['post', 'patch'], 'beneficiarios/{id}/toggle-activo', [AdminBeneficiariosController::class, 'toggleActivo'])->name('beneficiarios.toggle');
             Route::delete('beneficiarios/{id}', [AdminBeneficiariosController::class, 'destroy'])->name('beneficiarios.destroy');
 
-            // --- Gestión de Pedidos de Cafetería ---
-            Route::get('pedidos', [AdminBeneficiariosController::class, 'pedidos'])->name('pedidos');
-            Route::patch('pedidos/{id}/estado', [AdminBeneficiariosController::class, 'actualizarEstadoPedido'])->name('pedidos.estado');
+            Route::get('canjes', [AdminBeneficiariosController::class, 'canjes'])->name('canjes');
+            Route::patch('canjes/{id}/estado', [AdminBeneficiariosController::class, 'actualizarEstadoCanje'])->name('canjes.estado');
         });
-
-    // RF07, RF08, RF09: Pedidos (sin módulo de pagos)
-    Route::middleware('auth:sanctum')->group(function () {
-
-        Route::middleware('throttle:foodpass')->group(function () {
-
-            Route::get('/pedidos', [PedidoController::class, 'index']);
-
-            Route::get('/pedidos/{id}', [PedidoController::class, 'show']);
-
-            Route::patch('/pedidos/{id}/estado', [PedidoController::class, 'update']);
-        });
-    });
 });

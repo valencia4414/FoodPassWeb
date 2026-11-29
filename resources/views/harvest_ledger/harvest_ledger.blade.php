@@ -9,7 +9,7 @@
     <script id="tailwind-config">
       tailwind.config = {
         darkMode: "class",
-        theme: { extend: { colors: { "surface": "#f0ffd8", "on-surface": "#121f05", "surface-container-lowest": "#ffffff", "surface-container": "#e2f4c8", "primary": "#9b4500", "primary-container": "#f97f2d", "on-primary-container": "#5f2700", "on-surface-variant": "#574237", "outline-variant": "#dec1b2", "inverse-surface": "#273517" }, fontFamily: { "headline": ["Plus Jakarta Sans"], "body": ["Inter"] } } }
+        theme: { extend: { colors: { "surface": "#E8F7D4", "on-surface": "#121f05", "surface-container-lowest": "#ffffff", "surface-container": "#DCF0C2", "primary": "#9b4500", "primary-container": "#f97f2d", "on-primary-container": "#5f2700", "on-surface-variant": "#574237", "outline-variant": "#dec1b2", "inverse-surface": "#283E16" }, fontFamily: { "headline": ["Plus Jakarta Sans"], "body": ["Inter"] } } }
       }
     </script>
 </head>

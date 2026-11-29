@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ app()->getLocale() }}">
+<html lang="es">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -12,9 +12,19 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
     <style>
-        /* Guía Visual (RNF10) */
-        :root { --fp-orange: #F97F2D; --fp-dark: #273517; }
-        body { background-color: #f0ffd8; font-family: 'Inter', sans-serif; }
+        /* Paleta FoodPass — igual al móvil */
+        :root {
+            --fp-orange:      #F97F2D;
+            --fp-orange-dark: #e06d1f;
+            --fp-green-dark:  #283E16;
+            --fp-green-mid:   #3a5a1c;
+            --fp-green-light: #e8f5d9;
+            --fp-green-bg:    #E8F7D4;
+            --fp-border:      #c8e6a0;
+            --fp-text:        #121f05;
+            --fp-text-muted:  #5a7a3a;
+        }
+        body { background-color: var(--fp-green-bg); font-family: 'Inter', sans-serif; color: var(--fp-text); }
     </style>
 </head>
 <body class="flex h-screen overflow-hidden">
@@ -22,7 +32,7 @@
     <!-- Sidebar Reutilizable (RNF06) -->
     @include('partials.sidebar')
 
-    <div class="ml-0 lg:ml-64 flex-1 flex flex-col overflow-hidden">
+    <div class="ml-64 flex-1 flex flex-col overflow-hidden">
         <!-- Header Reutilizable (RNF06) -->
         @include('partials.header')
 

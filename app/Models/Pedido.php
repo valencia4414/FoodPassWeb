@@ -19,10 +19,12 @@ class Pedido extends Model
         'user_id',
         'restaurante_id',
         'estado',
+        'total',
         'fecha_pedido',
     ];
 
     protected $casts = [
+        'total'         => 'decimal:2',
         'fecha_pedido'  => 'datetime',
         'creado_en'     => 'datetime',
         'actualizado_en'=> 'datetime',

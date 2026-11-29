@@ -28,4 +28,22 @@ class BeneficiarioSena extends Model
         'creado_en' => 'datetime',
         'actualizado_en' => 'datetime',
     ];
+
+    /**
+     * Accesor: obtiene la ficha del usuario vinculado por email.
+     * Permite que $beneficiario->ficha funcione en el panel admin
+     * aunque la columna no exista en esta tabla.
+     */
+    public function getFichaAttribute(): ?string
+    {
+        return User::where('email', $this->email)->value('ficha');
+    }
+
+    /**
+     * Accesor: el padrón no maneja programa.
+     */
+    public function getProgramaAttribute(): ?string
+    {
+        return null;
+    }
 }

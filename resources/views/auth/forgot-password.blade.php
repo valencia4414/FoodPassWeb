@@ -13,7 +13,7 @@
   h1,h2,h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
 </style>
 </head>
-<body class="bg-[#f0ffd8] min-h-screen flex items-center justify-center p-4">
+<body class="bg-[#E8F7D4] min-h-screen flex items-center justify-center p-4">
 
 <div class="w-full max-w-md">
     <!-- Logo -->

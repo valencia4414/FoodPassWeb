@@ -96,7 +96,7 @@
 <main class="w-full max-w-md relative z-10">
 <!-- Register Card -->
 <div class="bg-white rounded-[2rem] p-8 sm:p-10 shadow-[0_12px_40px_rgba(40,62,22,0.08)] border border-[#E8F7D4]">
-<!-- Logo Section (estilo móvil) -->
+<!-- Logo Section -->
 <div class="flex flex-col items-center mb-7">
     <div class="mb-1.5">
         <svg width="88" height="56" viewBox="0 0 80 52" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -146,6 +146,21 @@
   <span class="error-msg"></span>
 </p>
 <p class="text-[11px] text-[#5a7a3a] ml-1">Verificamos tu cédula en el padrón oficial de beneficiarios SENA.</p>
+</div>
+
+<!-- Ficha del Curso Field -->
+<div class="space-y-1.5">
+<label class="block font-bold text-[#283E16] ml-1 uppercase tracking-wider text-[10px]" for="ficha">Ficha del curso</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined text-[20px] text-[#5a7a3a] absolute left-3.5 pointer-events-none">school</span>
+<input style="padding-left: 2.75rem;" class="w-full !pl-11 pr-4 py-3.5 bg-[#EBF7D8] border border-[#d5eac0] rounded-xl focus:border-[#F97F2D] focus:ring-2 focus:ring-[#F97F2D]/20 transition-all outline-none text-sm text-[#121f05] placeholder:text-[#7c9960]"
+       id="ficha" name="ficha" placeholder="Ej: 3177645" value="{{ old('ficha') }}" inputmode="numeric" required type="text"/>
+</div>
+<p id="ficha-error" class="hidden text-xs text-error font-medium ml-1 mt-1 flex items-center gap-1">
+  <span class="material-symbols-outlined text-[16px]">error</span>
+  <span class="error-msg"></span>
+</p>
+<p class="text-[11px] text-[#5a7a3a] ml-1">La ficha con la que estás matriculado en el SENA.</p>
 </div>
 
 <!-- Name Field -->
@@ -235,7 +250,7 @@
             No haces parte del beneficio
         </h2>
         <p id="beneficiary-rejection-message" class="mt-2 text-xs leading-relaxed text-[#574237]">
-            Tu cédula no está registrada como beneficiario, por lo que no puedes acceder a la aplicación.
+            Tu cédula no está registrada como beneficiario activo del SENA. Consulta con coordinación o Bienestar al Aprendiz.
         </p>
         <button id="beneficiary-rejection-back" type="button" class="mt-5 w-full rounded-xl bg-gradient-to-r from-[#F97F2D] to-[#9b4500] py-3 text-sm font-bold text-[#121f05] transition-opacity hover:opacity-90">
             Atrás
@@ -281,6 +296,18 @@ document.addEventListener('DOMContentLoaded', () => {
                 const cleaned = (val || '').replace(/[^0-9]/g, '');
                 if (!cleaned) return 'El número de cédula es obligatorio.';
                 if (cleaned.length < 5) return 'La cédula debe tener al menos 5 dígitos numéricos.';
+                return '';
+            }
+        },
+        ficha: {
+            input: document.getElementById('ficha'),
+            error: document.getElementById('ficha-error'),
+            touched: false,
+            validate: (val) => {
+                const cleaned = (val || '').replace(/[^0-9]/g, '');
+                if (!cleaned) return 'La ficha del curso es obligatoria.';
+                if (cleaned.length < 4) return 'La ficha debe tener al menos 4 dígitos.';
+                if (cleaned.length > 10) return 'La ficha no puede tener más de 10 dígitos.';
                 return '';
             }
         },
@@ -377,20 +404,15 @@ document.addEventListener('DOMContentLoaded', () => {
         const field = fields[key];
         if (!field.input) return;
 
-        // Validate on input typing
         field.input.addEventListener('input', () => {
             field.touched = true;
             updateFieldStatus(key);
-
-            // Re-validate password confirmation if password changes and confirmation was touched
             if (key === 'password' && fields.password_confirmation && fields.password_confirmation.touched) {
                 updateFieldStatus('password_confirmation');
             }
-
             checkFormValidity();
         });
 
-        // Validate on blur
         field.input.addEventListener('blur', () => {
             field.touched = true;
             updateFieldStatus(key);
@@ -398,7 +420,6 @@ document.addEventListener('DOMContentLoaded', () => {
         });
     });
 
-    // Handle form submit attempt (e.g., pressing Enter key inside an input)
     form.addEventListener('submit', (e) => {
         let allValid = true;
 
@@ -418,7 +439,6 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // Check pre-filled values (e.g., from server old() input)
     Object.keys(fields).forEach(key => {
         const field = fields[key];
         if (field.input && field.input.value.trim() !== '') {

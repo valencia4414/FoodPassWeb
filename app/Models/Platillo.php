@@ -19,7 +19,6 @@ class Platillo extends Model
     protected $table = 'platillos';
 
     const CREATED_AT = 'creado_en';
-
     const UPDATED_AT = 'actualizado_en';
 
     protected $fillable = [
@@ -36,10 +35,10 @@ class Platillo extends Model
     ];
 
     protected $casts = [
-        'precio' => 'decimal:2',
+        'precio'     => 'decimal:2',
         'disponible' => 'boolean',
-        'stock' => 'integer',
-        'creado_en' => 'datetime',
+        'stock'      => 'integer',
+        'creado_en'  => 'datetime',
         'actualizado_en' => 'datetime',
     ];
 

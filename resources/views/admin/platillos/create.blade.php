@@ -22,7 +22,7 @@
     @include('partials.sidebar')
 
     <div class="ml-64 flex-1 flex flex-col h-screen overflow-hidden">
-
+        
         <!-- Header -->
         <header class="h-16 bg-white border-b border-gray-200 flex items-center justify-between px-8 shrink-0 z-10 shadow-sm">
             <div class="flex items-center gap-3">
@@ -65,11 +65,11 @@
                             <div class="flex flex-col sm:flex-row items-center gap-5 p-4 rounded-2xl bg-gray-50 border border-gray-200/80">
                                 <!-- Vista previa interactiva -->
                                 <div class="relative w-32 h-32 rounded-2xl overflow-hidden bg-gray-200 border border-gray-300 shadow-inner flex items-center justify-center shrink-0">
-                                    <img id="preview-img"
-                                         src=""
-                                         alt="Vista previa del nuevo platillo"
+                                    <img id="preview-img" 
+                                         src="" 
+                                         alt="Vista previa del nuevo platillo" 
                                          class="w-full h-full object-cover hidden">
-
+                                    
                                     <div id="preview-placeholder" class="flex flex-col items-center justify-center text-gray-400 text-center p-2">
                                         <span class="material-symbols-outlined text-3xl">add_photo_alternate</span>
                                         <span class="text-[10px] font-bold mt-1">Subir Foto</span>
@@ -90,9 +90,9 @@
                                     </p>
 
                                     <div class="pt-1">
-                                        <input type="file"
-                                               name="imagen"
-                                               id="imagen"
+                                        <input type="file" 
+                                               name="imagen" 
+                                               id="imagen" 
                                                accept="image/jpeg,image/png,image/webp,image/jpg"
                                                class="w-full text-xs text-gray-500 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-[#283E16] file:text-white hover:file:bg-black file:cursor-pointer cursor-pointer">
                                     </div>
@@ -109,11 +109,11 @@
                             <label for="nombre" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
                                 Nombre del Platillo *
                             </label>
-                            <input type="text"
-                                   id="nombre"
-                                   name="nombre"
-                                   value="{{ old('nombre') }}"
-                                   required
+                            <input type="text" 
+                                   id="nombre" 
+                                   name="nombre" 
+                                   value="{{ old('nombre') }}" 
+                                   required 
                                    placeholder="Ej: Lentejas Caseras con Porción de Proteína y Arroz"
                                    class="w-full px-4 py-3 rounded-xl border border-gray-300 text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#F97F2D] focus:ring-1 focus:ring-[#F97F2D]">
                         </div>
@@ -132,10 +132,10 @@
                             <label for="descripcion" class="block text-xs font-bold text-gray-700 uppercase tracking-wider mb-1.5">
                                 Descripción del Platillo *
                             </label>
-                            <textarea id="descripcion"
-                                      name="descripcion"
-                                      rows="4"
-                                      required
+                            <textarea id="descripcion" 
+                                      name="descripcion" 
+                                      rows="4" 
+                                      required 
                                       placeholder="Describe los componentes, acompañamientos y detalles del platillo del día..."
                                       class="w-full px-4 py-3 rounded-xl border border-gray-300 text-xs font-medium text-gray-800 placeholder-gray-400 focus:outline-none focus:border-[#F97F2D] focus:ring-1 focus:ring-[#F97F2D]">{{ old('descripcion') }}</textarea>
                         </div>
@@ -157,7 +157,7 @@
                             <label class="block text-xs font-bold text-gray-700 uppercase tracking-wider">
                                 Estado Inicial de Disponibilidad *
                             </label>
-
+                            
                             @php
                                 $dispInicial = old('disponible', '1');
                             @endphp
@@ -166,10 +166,10 @@
                                 <!-- Opción Disponible -->
                                 <label class="relative flex items-center gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all"
                                        :class="estado === '1' ? 'border-emerald-500 bg-emerald-50/70 shadow-sm' : 'border-gray-200 bg-white hover:bg-gray-50'">
-                                    <input type="radio"
-                                           name="disponible"
-                                           value="1"
-                                           x-model="estado"
+                                    <input type="radio" 
+                                           name="disponible" 
+                                           value="1" 
+                                           x-model="estado" 
                                            class="sr-only">
                                     <div class="w-10 h-10 rounded-xl bg-emerald-100 flex items-center justify-center text-emerald-700 shrink-0">
                                         <span class="material-symbols-outlined text-xl">check_circle</span>
@@ -187,10 +187,10 @@
                                 <!-- Opción Agotado -->
                                 <label class="relative flex items-center gap-3 p-4 rounded-2xl border-2 cursor-pointer transition-all"
                                        :class="estado === '0' ? 'border-rose-500 bg-rose-50/70 shadow-sm' : 'border-gray-200 bg-white hover:bg-gray-50'">
-                                    <input type="radio"
-                                           name="disponible"
-                                           value="0"
-                                           x-model="estado"
+                                    <input type="radio" 
+                                           name="disponible" 
+                                           value="0" 
+                                           x-model="estado" 
                                            class="sr-only">
                                     <div class="w-10 h-10 rounded-xl bg-rose-100 flex items-center justify-center text-rose-700 shrink-0">
                                         <span class="material-symbols-outlined text-xl">block</span>
@@ -209,11 +209,11 @@
 
                         <!-- Botones de Acción -->
                         <div class="pt-5 flex items-center justify-end gap-3 border-t border-gray-100">
-                            <a href="{{ route('admin.platillos.index') }}"
+                            <a href="{{ route('admin.platillos.index') }}" 
                                class="px-5 py-2.5 border border-gray-300 rounded-xl text-xs font-bold text-gray-700 hover:bg-gray-50 transition-colors">
                                 Cancelar
                             </a>
-                            <button type="submit"
+                            <button type="submit" 
                                     id="btn-submit"
                                     class="px-6 py-2.5 bg-[#F97F2D] hover:bg-[#e06d20] text-white rounded-xl text-xs font-bold shadow-md shadow-[#F97F2D]/20 transition-all flex items-center gap-1.5 active:scale-95">
                                 <span class="material-symbols-outlined text-[18px]">add_circle</span>
@@ -266,3 +266,4 @@
 
 </body>
 </html>
+

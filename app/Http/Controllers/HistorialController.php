@@ -2,73 +2,28 @@
 
 namespace App\Http\Controllers;
 
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
-use Illuminate\Support\Facades\DB;
 use App\Models\Canje;
-use App\Models\Pedido;
+use Illuminate\Http\Request;
 
 class HistorialController extends Controller
 {
     public function index(Request $request)
     {
-        $userId = auth()->id();
+        $query = Canje::with('restaurante')
+            ->where('usuario_id', auth()->id());
 
-        // 1. Canjes QR
-        $canjes = DB::table('canjes')
-            ->select(
-                'id',
-                'creado_en as created_at',
-                'estado',
-                DB::raw("COALESCE(detalle, 'Canje QR Beneficio SENA') as detalle"),
-                DB::raw("'canje' as tipo")
-            )
-            ->where('usuario_id', $userId);
-
-        // 2. Pedidos Menú Digital
-        $pedidosQuery = DB::table('pedidos')
-            ->select(
-                'id',
-                'creado_en as created_at',
-                'estado',
-                DB::raw("'Pedido Menú Digital' as detalle"),
-                DB::raw("'pedido' as tipo")
-            )
-            ->where('usuario_id', $userId);
-
-        // Unión de ambas consultas
-        $unionQuery = $canjes->union($pedidosQuery);
-        $query = DB::query()->fromSub($unionQuery, 'historial');
-
-        if ($request->filter == 'ultimos_30') {
-            $query->where('created_at', '>=', now()->subDays(30));
-        } elseif ($request->filter == 'pendientes') {
+        if ($request->filter === 'ultimos_30') {
+            $query->where('creado_en', '>=', now()->subDays(30));
+        } elseif ($request->filter === 'pendientes') {
             $query->where('estado', 'pendiente');
         }
 
-        $pedidos = $query->orderBy('created_at', 'desc')->paginate(10);
+        $canjes = $query->orderByDesc('creado_en')->paginate(10);
 
-        return view('historial_foodpass.index', compact('pedidos'));
+        return view('historial_foodpass.index', compact('canjes'));
     }
 
-    public function show(Request $request, $id)
-    {
-        $tipo = $request->query('tipo', 'canje');
-
-        if ($tipo == 'pedido') {
-            $pedido = Pedido::where('usuario_id', auth()->id())->findOrFail($id);
-            $pedido->tipo = 'pedido';
-            $pedido->detalle = 'Pedido en Menú Digital';
-        } else {
-            $pedido = Canje::where('usuario_id', auth()->id())->findOrFail($id);
-            $pedido->tipo = 'canje';
-            $pedido->detalle = $pedido->detalle ?? 'Canje QR Beneficio SENA';
-        }
-
-        return view('historial_foodpass.show', compact('pedido'));
-    }
-
-    // Historial de canjes QR API
+    // API JSON (por si la consume app móvil)
     public function canjes(Request $request)
     {
         $canjes = Canje::with('restaurante:id,nombre')

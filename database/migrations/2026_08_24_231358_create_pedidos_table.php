@@ -16,7 +16,9 @@ return new class extends Migration
                 $table->id();
                 $table->foreignId('user_id')->constrained()->onDelete('cascade');
                 $table->foreignId('restaurante_id')->constrained('restaurantes')->onDelete('cascade');
-                $table->enum('estado', ['pendiente', 'preparacion', 'entregado', 'cancelado'])->default('pendiente');
+                $table->enum('estado', ['pendiente', 'en_preparacion', 'entregado', 'cancelado'])->default('pendiente');
+                $table->decimal('total', 10, 2);
+                $table->enum('metodo_pago', ['efectivo', 'transferencia', 'nequi', 'tarjeta']);
                 $table->timestamps();
             });
         }

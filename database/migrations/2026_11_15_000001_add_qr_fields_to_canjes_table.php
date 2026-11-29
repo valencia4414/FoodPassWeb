@@ -10,7 +10,7 @@ return new class extends Migration
      * Agrega campos de código QR y expiración a la tabla canjes.
      * - codigo_qr: código único para cada QR generado
      * - expira_en: timestamp de expiración (siempre medianoche del día)
-     *
+     * 
      * También elimina restricciones de unicidad que limitaban un canje por día.
      */
     public function up(): void

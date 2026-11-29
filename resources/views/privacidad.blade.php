@@ -6,7 +6,7 @@
     <title>FoodPass - Política de privacidad</title>
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="min-h-screen bg-[#f0ffd8] text-[#121f05]">
+<body class="min-h-screen bg-[#E8F7D4] text-[#121f05]">
     <main class="mx-auto max-w-3xl px-6 py-12">
         <a href="{{ auth()->check() ? route('perfil') : route('login') }}" class="text-sm font-semibold text-[#d85f18]">Volver</a>
         <h1 class="mt-6 text-4xl font-extrabold">Política de privacidad</h1>

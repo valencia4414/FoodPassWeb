@@ -13,7 +13,7 @@ class SincronizarPadronCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'sena:sincronizar-padron
+    protected $signature = 'sena:sincronizar-padron 
                             {--archivo= : Ruta absoluta o relativa al archivo .xlsx, .ods o .csv}
                             {--directorio= : Directorio donde buscar automáticamente el archivo más reciente}';
 

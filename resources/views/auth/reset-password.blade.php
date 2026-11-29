@@ -13,7 +13,7 @@
   h1,h2,h3 { font-family: 'Plus Jakarta Sans', sans-serif; }
 </style>
 </head>
-<body class="bg-[#f0ffd8] min-h-screen flex items-center justify-center p-4">
+<body class="bg-[#E8F7D4] min-h-screen flex items-center justify-center p-4">
 
 <div class="w-full max-w-md">
     <!-- Logo -->
@@ -28,7 +28,7 @@
     <!-- Card -->
     <div class="bg-white rounded-3xl shadow-xl border border-gray-100 p-8">
         <div class="mb-6 text-center">
-            <span class="material-symbols-outlined text-[48px] text-[#273517]">lock</span>
+            <span class="material-symbols-outlined text-[48px] text-[#283E16]">lock</span>
             <h1 class="text-2xl font-extrabold text-[#121f05] mt-2">Nueva Contraseña</h1>
             <p class="text-sm text-gray-500 mt-1">Ingresa y confirma tu nueva contraseña para recuperar el acceso.</p>
         </div>
@@ -98,7 +98,7 @@
             </div>
 
             <button type="submit"
-                class="mt-6 w-full bg-[#273517] hover:bg-[#1f2b12] text-white font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all">
+                class="mt-6 w-full bg-[#283E16] hover:bg-[#1f2b12] text-white font-bold text-sm py-3.5 rounded-xl flex items-center justify-center gap-2 shadow-lg transition-all">
                 <span class="material-symbols-outlined text-[20px]">check_circle</span>
                 Restablecer Contraseña
             </button>
