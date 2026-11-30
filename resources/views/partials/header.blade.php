@@ -54,9 +54,6 @@
                         </div>
                     @endforelse
                 </div>
-                <a href="{{ route('notificaciones.index') }}" class="block border-t border-gray-100 p-3 text-center text-xs font-semibold text-[#283E16] hover:bg-orange-50">
-                    Ver notificaciones de FoodPass
-                </a>
             </div>
         </div>
 
