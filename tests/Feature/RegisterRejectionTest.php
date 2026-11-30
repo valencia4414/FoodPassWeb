@@ -21,6 +21,7 @@ class RegisterRejectionTest extends TestCase
         try {
             $this->from('/register')->post('/register', [
                 'cedula' => '1234567890',
+                'ficha' => '3173467',
                 'name' => 'Usuario de Prueba',
                 'email' => 'usuario@example.test',
                 'password' => 'FoodPass2026',
@@ -32,7 +33,7 @@ class RegisterRejectionTest extends TestCase
                 ->assertOk()
                 ->assertSee('beneficiary-rejection-modal')
                 ->assertSee('No haces parte del beneficio')
-                ->assertSee('Tu cédula no está registrada como beneficiario, por lo que no puedes acceder a la aplicación.');
+                ->assertSee('Tu cédula no está registrada como beneficiario activo del SENA.');
         } finally {
             Schema::dropIfExists('beneficiarios_sena');
         }

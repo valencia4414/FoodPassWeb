@@ -14,6 +14,7 @@
         color: #e8facd !important;
     }
     html.dark .bg-white,
+    html.dark .bg-fp-card-light,
     html.dark .bg-surface-container-lowest,
     html.dark .bg-surface-bright {
         background-color: #1b2610 !important;
@@ -59,6 +60,9 @@
     html.dark .text-fp-dark,
     html.dark .text-fp-darkgreen {
         color: #e8facd !important;
+    }
+    html.dark .text-fp-darkgreen\/80 {
+        color: #c5dbb0 !important;
     }
     html.dark header.bg-white,
     html.dark header.bg-white\/90,
@@ -119,9 +123,33 @@
 <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
 <aside
     class="flex flex-col z-40 h-screen w-64 fixed left-0 top-0 overflow-y-auto bg-[#273517] shadow-2xl font-['Plus_Jakarta_Sans',sans-serif] tracking-wide shrink-0">
-    <div class="p-8">
-        <h1 class="text-2xl font-bold text-white mb-1">FoodPass</h1>
-        <p class="text-white/50 text-xs uppercase tracking-widest font-bold">The Artisanal Ledger</p>
+    <div class="px-4 pt-5 pb-6">
+        <a href="{{ auth()->check() && auth()->user()->isAdmin() ? route('admin.platillos.index') : route('dashboard') }}"
+           class="flex flex-col items-center justify-center rounded-2xl px-4 py-3.5 shadow-md transition-transform hover:scale-[1.01]"
+           style="background-color: #ffffff;">
+            <div class="mb-1">
+                <svg width="64" height="42" viewBox="0 0 80 52" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 4H68C70.2091 4 72 5.79086 72 8V22C69.2386 22 67 24.2386 67 27" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M8 22V8C8 5.79086 9.79086 4 12 4" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M8 22C10.7614 22 13 24.2386 13 27" stroke="#F97F2D" stroke-width="2.5" stroke-linecap="round"/>
+                    <path d="M13 27C13 29.7614 10.7614 32 8 32V44C8 46.2091 9.79086 48 12 48H68C70.2091 48 72 46.2091 72 44V32C69.2386 32 67 29.7614 67 27" stroke="#2F9B34" stroke-width="2.5" stroke-linecap="round"/>
+                    <line x1="40" y1="11" x2="40" y2="15" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="31" y1="13" x2="33" y2="16.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="49" y1="13" x2="47" y2="16.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="24" y1="19" x2="27.5" y2="21.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="56" y1="19" x2="52.5" y2="21.5" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="21" y1="27" x2="25" y2="27" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="59" y1="27" x2="55" y2="27" stroke="#F97F2D" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="40" y1="31" x2="36" y2="19" stroke="#2F9B34" stroke-width="2" stroke-linecap="round"/>
+                    <line x1="40" y1="31" x2="41.5" y2="18" stroke="#2F9B34" stroke-width="2" stroke-linecap="round"/>
+                    <circle cx="40" cy="31" r="1.5" fill="#2F9B34"/>
+                </svg>
+            </div>
+            <h1 class="text-[22px] font-extrabold tracking-tight leading-none">
+                <span style="color: #F97F2D;">Food</span><span style="color: #2F9B34;">Pass</span>
+            </h1>
+            <p class="text-[10px] font-bold tracking-wide mt-1" style="color: #283E16;">Gestión Alimentaria</p>
+        </a>
     </div>
 
     <nav class="flex-1 px-4 space-y-2">

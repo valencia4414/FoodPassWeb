@@ -55,6 +55,10 @@ class OtpController extends Controller
 
         Auth::login($user, $remember);
         $request->session()->regenerate();
+        $apiToken = $request->session()->pull('pending_foodpass_api_token');
+        if (is_string($apiToken) && $apiToken !== '') {
+            $request->session()->put('foodpass_api_token', $apiToken);
+        }
 
         return redirect()->intended(route('dashboard'));
     }

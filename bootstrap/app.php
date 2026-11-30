@@ -22,6 +22,7 @@ return Application::configure(basePath: dirname(__DIR__))
     })
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->appendToGroup('web', \App\Http\Middleware\SetUserLocale::class);
+        $middleware->validateCsrfTokens(except: ['logout']);
         $middleware->alias([
             'role' => \App\Http\Middleware\CheckRole::class,
         ]);

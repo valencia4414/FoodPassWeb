@@ -78,17 +78,6 @@
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between p-4 border-b border-gray-100" x-data="{ two: true }">
-                    <div class="flex items-center gap-4">
-                        <div class="w-10 h-10 rounded-full bg-[#EBF7D8] flex items-center justify-center text-[#9b4500]">
-                            <span class="material-symbols-outlined text-[20px]">verified_user</span>
-                        </div>
-                        <p class="font-bold text-gray-800 text-sm">Verificación en dos pasos</p>
-                    </div>
-                    <button type="button" @click="two = !two" class="relative inline-flex h-6 w-11 shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none" :class="two ? 'bg-[#F97F2D]' : 'bg-gray-200'">
-                        <span class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-white shadow ring-0 transition duration-200 ease-in-out" :class="two ? 'translate-x-5' : 'translate-x-0'"></span>
-                    </button>
-                </div>
             </div>
 
             <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-2 mb-2">Dispositivos y Sesiones</p>
@@ -117,23 +106,6 @@
                     </div>
                     <span class="material-symbols-outlined text-gray-400">chevron_right</span>
                 </a>
-            </div>
-
-            <p class="text-[10px] font-bold text-gray-500 uppercase tracking-widest ml-2 mb-2">Privacidad</p>
-            <div class="bg-white rounded-2xl shadow-sm mb-6 overflow-hidden">
-                <form method="POST" action="{{ route('cuenta.destroy') }}" onsubmit="return confirm('¿Estás seguro de que deseas eliminar tu cuenta? Esta acción es irreversible.');" class="block">
-                    @csrf
-                    @method('DELETE')
-                    <button type="submit" class="w-full flex items-center justify-between p-4 hover:bg-red-50 transition-colors">
-                        <div class="flex items-center gap-4">
-                            <div class="w-10 h-10 rounded-full bg-red-100 flex items-center justify-center text-red-600">
-                                <span class="material-symbols-outlined text-[20px]">delete</span>
-                            </div>
-                            <p class="font-bold text-red-600 text-sm">Eliminar mi cuenta</p>
-                        </div>
-                        <span class="material-symbols-outlined text-gray-400">chevron_right</span>
-                    </button>
-                </form>
             </div>
 
         </div>

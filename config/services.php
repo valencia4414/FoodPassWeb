@@ -41,4 +41,10 @@ return [
         'redirect'      => env('GOOGLE_REDIRECT_URI', 'http://127.0.0.1:8000/auth/google/callback'),
     ],
 
+    'foodpass_api' => [
+        'url' => env('FOODPASS_API_URL', 'http://127.0.0.1:3000/api'),
+        'timeout' => env('FOODPASS_API_TIMEOUT', 5),
+        'internal_key' => env('FOODPASS_API_INTERNAL_KEY'),
+    ],
+
 ];

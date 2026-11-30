@@ -10,7 +10,6 @@ return new class extends Migration
     {
         Schema::create('login_histories', function (Blueprint $table) {
             $table->id();
-            // Apunta a tu tabla 'usuarios' como lo tienes configurado
             $table->foreignId('user_id')->constrained('usuarios')->onDelete('cascade');
             $table->string('ip_address', 45)->nullable();
             $table->text('user_agent')->nullable();

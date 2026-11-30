@@ -59,6 +59,20 @@ If you discover a security vulnerability within Laravel, please send an e-mail t
 The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
 # FoodPass
 
+## Conexión con FoodPass API
+
+Laravel consume la API Node/Express en `FOODPASS_API_URL` (por defecto `http://127.0.0.1:3000/api`).
+Configura en el `.env` de Laravel la URL donde esté escuchando la API. En el `.env` de la API,
+configura `DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD` y `DB_NAME` para usar la misma base MySQL
+que Laravel, además de un `JWT_SECRET` aleatorio y privado. Configura también el mismo valor aleatorio
+en `FOODPASS_API_INTERNAL_KEY` en los dos `.env` para autorizar sesiones web existentes (incluido Google).
+No compartas ni subas los archivos `.env`.
+
+Inicia la API desde `FoodPass_API` con `npm run dev` y Laravel con `php artisan serve`.
+El registro web requiere que la persona ya esté preinscrita como beneficiaria en la API y en el
+padrón de beneficiarios, y que todavía no tenga una contraseña de cuenta registrada. Laravel mantiene
+el JWT en la sesión del servidor; no lo expone al navegador.
+
 ## Imágenes de platillos
 
 Después de configurar la aplicación en un entorno nuevo, crea el enlace público de almacenamiento para que las imágenes subidas sean visibles:

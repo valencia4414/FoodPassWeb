@@ -3,9 +3,12 @@
 namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
+use App\Models\User;
 use App\Services\OtpService;
+use App\Models\LoginHistory;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Hash;
 
 class LoginController extends Controller
 {
@@ -29,43 +32,47 @@ class LoginController extends Controller
             'password.min' => 'Mínimo 6 caracteres.',
         ]);
 
-        $credentials = $request->only('email', 'password');
         $remember = $request->boolean('remember');
 
-        // Validar credenciales capturando posibles errores de formato de hash
-        $isValid = false;
-        try {
-            $isValid = Auth::validate($credentials);
-        } catch (\Throwable $e) {
-            $isValid = false;
-        }
+        $user = User::where('email', $request->email)->first();
 
-        if (!$isValid) {
+        if (!$user || !Hash::check($request->password, $user->password_hash)) {
             return back()
                 ->withInput($request->only('email'))
-                ->withErrors(['email' => 'Credenciales incorrectas.']);
+                ->withErrors(['email' => 'Correo o contraseña incorrectos.']);
         }
 
-        $user = \App\Models\User::where('email', $credentials['email'])->first();
+        if (!$user->activo) {
+            return back()
+                ->withInput($request->only('email'))
+                ->withErrors(['email' => 'Tu cuenta está inactiva. Contacta a Bienestar al Aprendiz.']);
+        }
 
-        // RF21 — MFA para administradores solo si está explícitamente habilitado en .env
-        if ($user && $user->isAdmin() && env('ENABLE_ADMIN_OTP', false)) {
+        if ($user->isAdmin() && env('ENABLE_ADMIN_OTP', false)) {
             try {
                 $otpService->generateAndSend($user);
-
                 $request->session()->put('otp_user_id', $user->id);
                 $request->session()->put('otp_remember', $remember);
 
                 return redirect()->route('otp.verify')
                     ->with('status', 'Enviamos un código de verificación a tu correo.');
-            } catch (\Throwable $e) {
-                // Si falla el envío de correo OTP en local, iniciar sesión directamente
-            }
+            } catch (\Throwable $e) {}
         }
 
-        // Iniciar sesión
         Auth::login($user, $remember);
         $request->session()->regenerate();
+
+        // GUARDAR HISTORIAL
+        try {
+            LoginHistory::create([
+                'user_id'    => $user->id,
+                'ip_address' => $request->ip(),
+                'user_agent' => $request->userAgent(),
+                'login_at'   => now(),
+            ]);
+        } catch (\Exception $e) {
+            // Si falla, no detenemos el login
+        }
 
         return redirect()->intended(route('dashboard'));
     }
@@ -73,6 +80,7 @@ class LoginController extends Controller
     public function logout(Request $request)
     {
         Auth::logout();
+        $request->session()->forget(['foodpass_api_token', 'pending_foodpass_api_token']);
         $request->session()->invalidate();
         $request->session()->regenerateToken();
         return redirect()->route('login');
