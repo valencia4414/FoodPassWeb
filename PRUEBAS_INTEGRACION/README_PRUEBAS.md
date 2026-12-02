@@ -5,6 +5,8 @@
 - **Suite de regresión API / integración general:** `PRUEBAS_INTEGRACION/test_integracion_completa.php`
 - **Suite bidireccional Web/API/Móvil:** `PRUEBA_DE_INTEGRACION/pruebas_integracion_web_api_movil.php`
 - **Documentación PDF (pruebas, errores y capturas):** `PRUEBA_DE_INTEGRACION/Documentacion_Pruebas_y_Solucion_Errores_FoodPass.pdf`
+- **Informe con normas APA 7 (PDF):** `PRUEBA_DE_INTEGRACION/Documentacion_Pruebas_FoodPass_APA.pdf`
+- **Informe con normas APA 7 (Word):** `PRUEBAS_INTEGRACION/Informe_APA_Pruebas_Integracion_FoodPass.docx`
 - **Base de datos unificada:** `database/foodpass_unificada_2.4.sql`
 
 ## Requisitos

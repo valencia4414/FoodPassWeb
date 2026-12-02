@@ -10,7 +10,10 @@ Esta carpeta contiene la evidencia de la integración **Web ↔ API ↔ Móvil**
 | `resultados/` | Resultados JSON de cada ejecución de la suite. |
 | `Evidencias/errores/` | Capturas **antes** y **después** de los errores corregidos. |
 | `Documentacion_Pruebas_y_Solucion_Errores_FoodPass.pdf` | Documento PDF con catálogo completo, tipos de prueba, resultados, errores, soluciones y capturas. |
-| `generar_documentacion_pdf.py` | Script que regenera el PDF a partir de los JSON de resultados y las capturas. |
+| `Documentacion_Pruebas_FoodPass_APA.pdf` | Versión del informe con formato APA 7: portada académica, resumen, citas, referencias, tablas y figuras rotuladas. |
+| `generar_documentacion_pdf.py` | Script que regenera el PDF técnico a partir de los JSON de resultados y las capturas. |
+| `generar_documentacion_pdf_apa.py` | Script que regenera el PDF APA 7. |
+| `generar_informe_apa_docx.py` | Script que regenera el informe APA en Word (`PRUEBAS_INTEGRACION/Informe_APA_Pruebas_Integracion_FoodPass.docx`). |
 | `Casos_de_Prueba.xlsx` | Matriz de casos de prueba. |
 | `Diagrama_de_Integracion.png` | Diagrama de la arquitectura Web/API/Móvil. |
 
@@ -38,10 +41,12 @@ La suite:
 - Base de datos: `foodpass_v2_db`
 - Servidor: `http://127.0.0.1:8000`
 
-## Regenerar el PDF
+## Regenerar los documentos
 
 ```bash
 python PRUEBA_DE_INTEGRACION/generar_documentacion_pdf.py
+python PRUEBA_DE_INTEGRACION/generar_documentacion_pdf_apa.py
+python PRUEBA_DE_INTEGRACION/generar_informe_apa_docx.py
 ```
 
-Requiere `reportlab` y las capturas en `Evidencias/errores/`. Toma automáticamente el JSON más reciente de `resultados/` y de `PRUEBAS_INTEGRACION/`.
+Requieren `reportlab`, `matplotlib`, `python-docx` y las capturas en `Evidencias/errores/`. Los scripts toman automáticamente el JSON más reciente de `resultados/` y de `PRUEBAS_INTEGRACION/`, por lo que el informe APA y el informe técnico siempre reflejan la última ejecución.
