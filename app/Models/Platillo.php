@@ -31,6 +31,7 @@ class Platillo extends Model
         'imagen',
         'disponible',
         'stock',
+        'momento',
     ];
 
     protected $casts = [

@@ -176,11 +176,13 @@
 
                     @forelse($platillos as $platillo)
                         @php
-                            // Usa las 12 imágenes descargadas en public/img antes de repetirlas.
+                            // Usa la imagen subida por el admin si existe, o las 12 imágenes en public/img.
                             $imgIndex = (($loop->iteration - 1) % 12) + 1;
-                            $imgPath = asset("img/imagen ($imgIndex).jpg");
+                            $imgPath = $platillo->imagen
+                                ? (str_starts_with($platillo->imagen, 'http') ? $platillo->imagen : asset('storage/' . $platillo->imagen))
+                                : asset("img/imagen ($imgIndex).jpg");
                         @endphp
-                        <div x-show="cumpleFiltro('{{ $platillo->categoria }}', '{{ strtolower($platillo->nombre) }}', '{{ strtolower($platillo->descripcion) }}')"
+                        <div x-show="cumpleFiltro('{{ $platillo->categoria }}', '{{ strtolower(addslashes($platillo->nombre)) }}', '{{ strtolower(addslashes($platillo->descripcion ?? '')) }}')"
                             class="bg-white rounded-3xl p-4 shadow-sm border border-gray-100 hover:shadow-md transition-all flex flex-col justify-between relative group">
 
                             <!-- Tarea 12: Abrir modal al tocar la imagen -->
@@ -422,7 +424,14 @@
                 carrito: [],
 
                 cumpleFiltro(cat, nombre, desc) {
-                    const coincideCat = this.categoriaFiltro === 'todos' || cat === this.categoriaFiltro;
+                    const c = (cat || '').toLowerCase();
+                    let normalizada = c;
+                    if (c.includes('almuerzo') || c.includes('plato')) normalizada = 'plato_fuerte';
+                    else if (c.includes('bebida') || c.includes('desayuno')) normalizada = 'bebida';
+                    else if (c.includes('postre') || c.includes('refrigerio')) normalizada = 'postre';
+                    else if (c.includes('entrada')) normalizada = 'entrada';
+
+                    const coincideCat = this.categoriaFiltro === 'todos' || c === this.categoriaFiltro || normalizada === this.categoriaFiltro;
                     const coincideTexto = nombre.includes(this.busqueda.toLowerCase()) || desc.includes(this.busqueda.toLowerCase());
                     return coincideCat && coincideTexto;
                 },

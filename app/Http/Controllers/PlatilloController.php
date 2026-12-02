@@ -23,7 +23,21 @@ class PlatilloController extends Controller
         }
 
         if ($request->filled('categoria')) {
-            $query->where('categoria', $request->categoria);
+            $catFilter = strtolower($request->categoria);
+            $catMap = [
+                'plato_fuerte' => 1,
+                'entrada'      => 1,
+                'almuerzo'     => 1,
+                'bebida'       => 2,
+                'desayuno'     => 2,
+                'postre'       => 3,
+                'refrigerio'   => 3,
+            ];
+            if (is_numeric($request->categoria)) {
+                $query->where('categoria_id', (int) $request->categoria);
+            } elseif (isset($catMap[$catFilter])) {
+                $query->where('categoria_id', $catMap[$catFilter]);
+            }
         }
 
         if ($request->filled('disponible')) {
@@ -71,6 +85,7 @@ class PlatilloController extends Controller
         }
 
         $validated['disponible'] = $request->boolean('disponible', true);
+        $validated['momento']    = $validated['momento'] ?? 'almuerzo';
 
         $catMap = [
             'plato_fuerte' => 1,

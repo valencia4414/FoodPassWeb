@@ -69,6 +69,7 @@
                                         $estadoNormalizado = strtolower(str_replace(' ', '_', (string)$p->estado));
                                         $badges = [
                                             'pendiente'      => 'bg-amber-100 text-amber-800',
+                                            'preparacion'    => 'bg-orange-100 text-orange-800',
                                             'en_preparacion' => 'bg-orange-100 text-orange-800',
                                             'listo'          => 'bg-blue-100 text-blue-800',
                                             'entregado'      => 'bg-emerald-100 text-emerald-800',
@@ -100,9 +101,11 @@
                                         <td class="py-3.5 px-6 text-right">
                                             <form action="{{ route('admin.pedidos.estado', $p->id) }}" method="POST" class="inline-flex items-center gap-1.5">
                                                 @csrf
+                                                @method('PATCH')
                                                 <select name="estado" onchange="this.form.submit()" class="text-xs px-2.5 py-1.5 rounded-xl border border-gray-300 bg-white font-medium focus:outline-none focus:border-[#F97F2D] shadow-sm">
                                                     <option value="pendiente" {{ $estadoNormalizado === 'pendiente' ? 'selected' : '' }}>Pendiente</option>
                                                     <option value="preparacion" {{ in_array($estadoNormalizado, ['preparacion', 'en_preparacion']) ? 'selected' : '' }}>En preparación</option>
+                                                    <option value="listo" {{ $estadoNormalizado === 'listo' ? 'selected' : '' }}>Listo para entrega</option>
                                                     <option value="entregado" {{ $estadoNormalizado === 'entregado' ? 'selected' : '' }}>Entregado</option>
                                                     <option value="cancelado" {{ $estadoNormalizado === 'cancelado' ? 'selected' : '' }}>Cancelado</option>
                                                 </select>

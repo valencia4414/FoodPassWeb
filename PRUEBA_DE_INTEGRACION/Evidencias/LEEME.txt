@@ -1,0 +1,17 @@
+Evidencias de la integración Web ↔ API ↔ Móvil — FoodPass
+
+Carpeta `errores/`:
+- 01_antes_token_jwt_manipulado.jpeg      Error reproducido: JWT manipulado aceptado.
+- 01_despues_token_jwt_manipulado.jpeg    Corrección: JWT manipulado rechazado (HTTP 401).
+- 02_antes_precio_manipulado.jpeg          Error reproducido: precio/total manipulados.
+- 02_despues_precio_manipulado.jpeg        Corrección: total calculado en el servidor.
+- 03_antes_qr_expirado.jpeg               Error reproducido: QR expirado entregado.
+- 03_despues_qr_expirado.jpeg             Corrección: QR expirado rechazado (HTTP 410).
+- 04_api_health_ok.jpeg                   Evidencia: esquema unificado completo.
+- 05_web_admin_pedidos.jpeg               Evidencia: panel Web con pedidos de la App.
+
+El informe completo con todas las pruebas, tipos, resultados, causas,
+soluciones y estas capturas está en:
+`../Documentacion_Pruebas_y_Solucion_Errores_FoodPass.pdf`
+
+Resultados JSON: `../resultados/resultados_bidireccional_*.json`

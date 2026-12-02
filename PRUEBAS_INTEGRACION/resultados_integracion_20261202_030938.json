@@ -1,0 +1,301 @@
+{
+    "fecha": "2026-12-02 03:09:38",
+    "servidor": "http:\/\/127.0.0.1:8000\/api",
+    "total": 58,
+    "pasadas": 57,
+    "fallidas": 1,
+    "omitidas": 0,
+    "resultado": "HAY FALLOS",
+    "pruebas": [
+        {
+            "status": "PASS",
+            "name": "Admin login responde 200 OK",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Admin login devuelve un token JWT válido",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Token de admin no está vacío",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "El rol retornado es \"admin\"",
+            "detail": "role=admin"
+        },
+        {
+            "status": "PASS",
+            "name": "Beneficiario login responde 200 OK",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Token de beneficiario no vacío",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Login inválido rechazado (401\/422)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Body indica success:false para credenciales inválidas",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Login alias \/api\/login también funciona (200 OK)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Platillo creado con 201 Created",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Platillo devuelve su ID para seguimiento",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "GET \/api\/platillos responde 200",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Platillo ID=26 visible en lista pública (Móvil y Web pueden verlo)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Platillo actualizado con 200 OK",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Precio actualizado visible inmediatamente (bidireccional)",
+            "detail": "precio=14000"
+        },
+        {
+            "status": "PASS",
+            "name": "Toggle disponibilidad responde 200",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Platillo ahora NO disponible tras toggle",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Estado \"no disponible\" reflejado en Móvil\/Web (GET público)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Categorías devueltas con 200 OK",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Hay 3 categorías disponibles",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Filtro por categoría responde 200",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Hay 10 platillos en categoría 1",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Campo \"name\" presente (alias móvil de \"nombre\")",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Campo \"price\" presente (alias móvil de \"precio\")",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Campo \"category\" presente (alias móvil de \"categoria\")",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Campo \"description\" presente (alias móvil de \"descripcion\")",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Pedido creado con 201 Created",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Pedido creado con ID=16",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Estado inicial es \"pendiente\"",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "GET \/api\/pedidos\/me responde 200",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Beneficiario tiene al menos 1 pedido",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Pedido ID=16 visible en historial del beneficiario (Móvil)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Admin puede ver bandeja de pedidos (200)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "GET \/api\/pedidos\/{id}\/status responde 200",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Estado del pedido es 'pendiente' (como lo creó el usuario)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Incluye etiqueta legible \"estado_label\" para la UI móvil",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Admin cambió estado a \"en_preparacion\" (200)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Móvil ve estado \"en_preparacion\" \/ \"preparacion\" inmediatamente",
+            "detail": "estado=en_preparacion"
+        },
+        {
+            "status": "PASS",
+            "name": "Admin cambió estado a \"entregado\" (200)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Estado \"entregado\" visible en Móvil",
+            "detail": "estado=entregado"
+        },
+        {
+            "status": "PASS",
+            "name": "En historial del usuario: pedido está \"entregado\"",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Acceso sin token rechazado con 401",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Perfil cargado con 200 OK",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Email del perfil coincide con el del login",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "No expone campo password ni password_hash",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Perfil actualizado con 200 OK",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Nombre actualizado correctamente",
+            "detail": "nombre=Carlos Santiago Editado 030932"
+        },
+        {
+            "status": "PASS",
+            "name": "Nombre persiste en la BD tras re-lectura",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "GET \/api\/canjes\/me responde 200",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "QR inválido rechazado correctamente (404\/400)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "No-admin rechazado con 403 al crear platillo",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Crear pedido sin token rechazado con 401",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Beneficiario no puede cambiar estado de pedido ya entregado (403)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "No-admin rechazado al eliminar platillo (403)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Platillo de prueba ID=26 eliminado",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Platillo eliminado no aparece en GET (404)",
+            "detail": ""
+        },
+        {
+            "status": "PASS",
+            "name": "Nombre del usuario demo restaurado a \"Carlos Santiago Aprendiz\"",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "FAIL",
+            "name": "Limpieza del pedido de prueba",
+            "detail": "SQLSTATE[HY000] [1045] Access denied for user 'root'@'localhost' (using password: NO)"
+        }
+    ]
+}

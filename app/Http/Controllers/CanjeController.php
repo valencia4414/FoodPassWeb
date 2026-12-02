@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\BeneficiarioSena;
 use App\Models\Canje;
 use App\Models\Restaurante;
+use App\Services\CrossPlatformSyncService;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Str;
@@ -100,7 +101,7 @@ class CanjeController extends Controller
      * Valida y redime un código QR presentado en el restaurante.
      * Aplica la regla estricta de vigencia (12:00 AM / medianoche).
      */
-    public function validar(Request $request)
+    public function validar(Request $request, CrossPlatformSyncService $sync)
     {
         $request->validate([
             'codigo_qr' => 'required|string',
@@ -116,9 +117,19 @@ class CanjeController extends Controller
         }
 
         // Regla estricta de vigencia: si ya pasaron las 12:00 AM (medianoche) del día
-        if (Carbon::now()->greaterThanOrEqualTo($canje->expira_en) || !Carbon::parse($canje->fecha_canje)->isToday()) {
-            if ($canje->estado !== 'expirado') {
-                $canje->update(['estado' => 'expirado']);
+        $expirado = false;
+
+        if ($canje->expira_en) {
+            $expirado = Carbon::now()->greaterThanOrEqualTo($canje->expira_en);
+        }
+
+        if ($canje->fecha_canje) {
+            $expirado = $expirado || !Carbon::parse($canje->fecha_canje)->isToday();
+        }
+
+        if ($expirado) {
+            if (!in_array($canje->estado, ['expirado', 'rechazado'])) {
+                $canje->update(['estado' => 'rechazado']);
             }
 
             return response()->json([
@@ -138,10 +149,13 @@ class CanjeController extends Controller
             ], 409);
         }
 
-        // Marcar como exitoso
+        // Marcar como entregado (compatible con esquema Web y Móvil)
         $canje->update([
-            'estado' => 'exitoso',
+            'estado' => 'entregado',
         ]);
+
+        // Sincroniza qr_tokens + crea notificación visible en la App Móvil.
+        $sync->sincronizarQrValidado($canje, 'Web');
 
         return response()->json([
             'valido'      => true,

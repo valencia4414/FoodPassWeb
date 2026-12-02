@@ -8,9 +8,9 @@ use App\Models\CargaBeneficiario;
 use App\Models\Pedido;
 use App\Models\User;
 use App\Services\BeneficiariosImportService;
+use App\Services\CrossPlatformSyncService;
 use App\Services\SrsFoodPassService;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 
 class AdminBeneficiariosController extends Controller
@@ -64,7 +64,7 @@ class AdminBeneficiariosController extends Controller
     /**
      * Registrar un nuevo aprendiz en la lista de beneficiarios manualmente.
      */
-    public function store(Request $request)
+    public function store(Request $request, CrossPlatformSyncService $sync)
     {
         $request->validate([
             'nombre_completo'  => 'required|string|max:150',
@@ -93,13 +93,16 @@ class AdminBeneficiariosController extends Controller
             ['email' => $email, 'activo' => $activo]
         );
 
+        // Sincroniza rol y notificación para que el cambio se vea en la App Móvil.
+        $sync->sincronizarBeneficiario($beneficiario, 'Web');
+
         return back()->with('success', "Aprendiz {$beneficiario->nombre_completo} guardado correctamente (" . ($activo ? 'Activo con acceso a QR' : 'Inactivo sin acceso a QR') . ').');
     }
 
     /**
      * Activar o Inactivar un beneficiario (con 1 clic).
      */
-    public function toggleActivo($id)
+    public function toggleActivo($id, CrossPlatformSyncService $sync)
     {
         $beneficiario = BeneficiarioSena::findOrFail($id);
         $nuevoEstado = !$beneficiario->activo;
@@ -114,6 +117,9 @@ class AdminBeneficiariosController extends Controller
             "Estado de beneficiario para {$beneficiario->nombre_completo} ({$beneficiario->email}) cambiado a " . ($nuevoEstado ? 'ACTIVO' : 'INACTIVO') . ".",
             ['id' => $id, 'activo' => $nuevoEstado]
         );
+
+        // Sincroniza rol y notificación para que el cambio se vea en la App Móvil.
+        $sync->sincronizarBeneficiario($beneficiario, 'Web');
 
         $msg = $nuevoEstado
             ? "¡{$beneficiario->nombre_completo} ha sido ACTIVADO en el padrón! Ahora tiene acceso al código QR."
@@ -212,15 +218,21 @@ class AdminBeneficiariosController extends Controller
     /**
      * Actualizar estado de un pedido (en preparación, listo, entregado, cancelado).
      */
-    public function actualizarEstadoPedido(Request $request, $id)
+    public function actualizarEstadoPedido(Request $request, $id, CrossPlatformSyncService $sync)
     {
         $request->validate([
-            'estado' => 'required|in:pendiente,preparacion,entregado,cancelado',
+            'estado' => 'required|in:pendiente,preparacion,en_preparacion,listo,entregado,cancelado',
         ]);
 
+        $nuevoEstado = $request->estado === 'en_preparacion' ? 'preparacion' : $request->estado;
+
         $pedido = Pedido::findOrFail($id);
-        $pedido->estado = $request->estado;
+        $estadoAnterior = $pedido->estado;
+        $pedido->estado = $nuevoEstado;
         $pedido->save();
+
+        // Notifica al usuario en la App Móvil sobre el cambio hecho desde Web Admin.
+        $sync->notificarEstadoPedido($pedido, (string) $estadoAnterior, (string) $nuevoEstado, 'Web');
 
         return back()->with('success', "Pedido #FP-" . str_pad($pedido->id, 4, '0', STR_PAD_LEFT) . " actualizado a estado '" . ucfirst($pedido->estado) . "'.");
     }

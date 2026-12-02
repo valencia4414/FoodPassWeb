@@ -1,0 +1,421 @@
+{
+    "fecha": "2026-12-01 22:11:53",
+    "servidor": "http:\/\/127.0.0.1:8000",
+    "base_datos": "foodpass_v2_db",
+    "duracion": 35.21,
+    "total": 68,
+    "pasadas": 68,
+    "fallidas": 0,
+    "omitidas": 0,
+    "resultado": "TODO OK",
+    "pruebas": [
+        {
+            "status": "PASS",
+            "tipo": "API \/ Humo",
+            "name": "Healthcheck del API responde 200",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Compatibilidad BD",
+            "name": "Web y Móvil apuntan a la misma base de datos",
+            "detail": "database=foodpass_v2_db"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Compatibilidad BD",
+            "name": "Esquema unificado sin tablas\/columnas faltantes",
+            "detail": "faltantes=[]"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Autenticación",
+            "name": "Login API del administrador devuelve token",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web \/ Autenticación",
+            "name": "Formulario de login Web carga token CSRF",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web \/ Autenticación",
+            "name": "Login Web del administrador redirige al panel",
+            "detail": "HTTP 302"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web \/ Autenticación",
+            "name": "Panel Web del administrador accesible con sesión",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Autenticación",
+            "name": "Registro de usuario de prueba A",
+            "detail": "HTTP 201 id=111"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Autenticación",
+            "name": "Registro de usuario de prueba B",
+            "detail": "HTTP 201 id=112"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "API crea platillo (HTTP 201)",
+            "detail": "HTTP 201 id=28"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "Menú Web muestra el platillo creado desde el API",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "Panel admin Web lista el platillo creado desde el API",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "API marca el platillo como agotado",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "Panel admin Web lo muestra en agotados",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "Web crea platillo y redirige al listado",
+            "detail": "HTTP 302 id=29"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "API\/Móvil lee el platillo creado desde la Web",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "API recibe el precio correcto de la Web",
+            "detail": "precio=8888"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Compatibilidad BD",
+            "name": "La Web asigna momento por defecto para el Móvil",
+            "detail": "momento=almuerzo"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "Edición Web del precio visible en API\/Móvil",
+            "detail": "HTTP 302 precio=9999"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "Botón Web de disponibilidad cambia el estado en API",
+            "detail": "HTTP 302"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web \/ UI",
+            "name": "Menú Web refleja el platillo web habilitado",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Pedidos",
+            "name": "Móvil\/API crea pedido (HTTP 201)",
+            "detail": "HTTP 201 id=18"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad",
+            "name": "El servidor ignora el precio manipulado y calcula el total real",
+            "detail": "total=5000 esperado=5000"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "Panel Web del admin muestra el pedido creado en Móvil",
+            "detail": "buscado=#FP-0018"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "Web cambia el pedido a \"preparación\"",
+            "detail": "HTTP 302"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "El estado \"preparación\" se refleja en el polling Móvil",
+            "detail": "estado=en_preparacion label=En preparación"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API \/ Notificaciones",
+            "name": "La Web genera notificación de pedido para el Móvil",
+            "detail": "nuevas=1"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "Web cambia el pedido a \"entregado\"",
+            "detail": "HTTP 302"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "El estado \"entregado\" se refleja en el polling Móvil",
+            "detail": "estado=entregado"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API \/ Notificaciones",
+            "name": "La Web notifica al usuario que el pedido fue entregado",
+            "detail": "notificaciones=1"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Notificaciones",
+            "name": "El usuario Móvil consulta sus notificaciones por API",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Pedidos",
+            "name": "El historial Móvil contiene el pedido actualizado",
+            "detail": "estados=entregado"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad",
+            "name": "Detalle de pedido sin token es rechazado (401)",
+            "detail": "HTTP 401"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Pedidos",
+            "name": "Dueño del pedido consulta su detalle (200)",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad",
+            "name": "Otro usuario no puede ver el pedido ajeno (403)",
+            "detail": "HTTP 403"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Pedidos",
+            "name": "Administrador consulta cualquier pedido (200)",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad",
+            "name": "Usuario no-admin no puede crear platillos (403)",
+            "detail": "HTTP 403"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad \/ Validación",
+            "name": "Cantidad cero rechazada con 422",
+            "detail": "HTTP 422"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad \/ Validación",
+            "name": "Platillo inexistente rechazado con 422",
+            "detail": "HTTP 422"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad",
+            "name": "Usuario no-admin no accede a la bandeja de beneficiarios (403)",
+            "detail": "HTTP 403"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "API crea beneficiario activo",
+            "detail": "HTTP 201 id=20"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Roles",
+            "name": "El rol beneficiario se asigna al usuario",
+            "detail": "rol_usuario=1"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "Panel Web muestra el beneficiario creado desde el API",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Notificaciones",
+            "name": "El usuario recibe notificación de beneficio activado",
+            "detail": "notificaciones=1"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "API inactiva al beneficiario",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Roles",
+            "name": "El rol beneficiario se retira al inactivar",
+            "detail": "rol_usuario=0"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web",
+            "name": "Panel Web muestra al beneficiario inactivo",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "Web reactiva al beneficiario",
+            "detail": "HTTP 302 rol=1"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "API\/Móvil ve al beneficiario reactivado desde la Web",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "Web elimina al beneficiario",
+            "detail": "HTTP 302"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API",
+            "name": "Web crea beneficiario y el API lo refleja",
+            "detail": "HTTP 302 id=21"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ QR",
+            "name": "Móvil\/API genera código QR",
+            "detail": "HTTP 200 codigo=FP-QR-111-20261202-961A920B"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API → Web \/ QR",
+            "name": "La Web valida el QR generado en el Móvil",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "BD \/ QR",
+            "name": "El canje queda \"entregado\" en la base de datos",
+            "detail": "estado=entregado"
+        },
+        {
+            "status": "PASS",
+            "tipo": "BD \/ QR",
+            "name": "El token QR móvil se marca como usado",
+            "detail": "usado=1"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad \/ QR",
+            "name": "Un QR ya usado no se puede validar dos veces (409)",
+            "detail": "HTTP 409"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad \/ QR",
+            "name": "El API también rechaza el QR ya usado (409)",
+            "detail": "HTTP 409"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Web → API \/ QR",
+            "name": "El historial Móvil refleja el canje validado en Web",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ QR",
+            "name": "Segundo usuario genera su QR",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ QR",
+            "name": "El API valida el QR generado en el Móvil",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad \/ QR",
+            "name": "La Web rechaza el QR ya validado por API (409)",
+            "detail": "HTTP 409"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad \/ QR",
+            "name": "API rechaza QR expirado con 410",
+            "detail": "HTTP 410"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad \/ QR",
+            "name": "Web rechaza QR expirado con 410",
+            "detail": "HTTP 410"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad \/ QR",
+            "name": "API rechaza QR inexistente con 404",
+            "detail": "HTTP 404"
+        },
+        {
+            "status": "PASS",
+            "tipo": "API \/ Autenticación",
+            "name": "Login demo sigue funcionando con contraseña válida",
+            "detail": "HTTP 200"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad",
+            "name": "Token JWT manipulado es rechazado con 401",
+            "detail": "HTTP 401"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad",
+            "name": "Perfil sin token es rechazado con 401",
+            "detail": "HTTP 401"
+        },
+        {
+            "status": "PASS",
+            "tipo": "Seguridad",
+            "name": "Token basura es rechazado con 401",
+            "detail": "HTTP 401"
+        }
+    ]
+}

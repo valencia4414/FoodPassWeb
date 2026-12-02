@@ -1,0 +1,47 @@
+# PRUEBA_DE_INTEGRACION — Evidencias y pruebas bidireccionales
+
+Esta carpeta contiene la evidencia de la integración **Web ↔ API ↔ Móvil** de FoodPass.
+
+## Contenido
+
+| Archivo / carpeta | Descripción |
+|---|---|
+| `pruebas_integracion_web_api_movil.php` | Suite automatizada de 68 casos que ejecuta acciones reales en Web (sesión + CSRF), API (Bearer token) y MySQL. |
+| `resultados/` | Resultados JSON de cada ejecución de la suite. |
+| `Evidencias/errores/` | Capturas **antes** y **después** de los errores corregidos. |
+| `Documentacion_Pruebas_y_Solucion_Errores_FoodPass.pdf` | Documento PDF con catálogo completo, tipos de prueba, resultados, errores, soluciones y capturas. |
+| `generar_documentacion_pdf.py` | Script que regenera el PDF a partir de los JSON de resultados y las capturas. |
+| `Casos_de_Prueba.xlsx` | Matriz de casos de prueba. |
+| `Diagrama_de_Integracion.png` | Diagrama de la arquitectura Web/API/Móvil. |
+
+## Ejecución
+
+```bash
+php PRUEBA_DE_INTEGRACION/pruebas_integracion_web_api_movil.php
+```
+
+La suite:
+
+1. Verifica el healthcheck y el esquema unificado.
+2. Hace login real en la Web con CSRF y cookies.
+3. Crea/edita/desactiva platillos desde API y Web, comprobando la visibilidad cruzada.
+4. Crea pedidos desde la API, los gestiona desde el panel Web y verifica el polling y las notificaciones del usuario.
+5. Crea/activa/desactiva/elimina beneficiarios desde API y Web, comprobando roles y notificaciones.
+6. Genera QR en el Móvil, los valida en Web y API, y prueba QR expirados/reutilizados.
+7. Verifica JWT manipulado, tokens ausentes, permisos 401/403 y validaciones 422.
+8. Limpia todos los datos de prueba y restaura el stock del platillo usado.
+
+## Resultado de referencia
+
+- **68/68 pruebas aprobadas**
+- **0 fallidas / 0 omitidas**
+- Base de datos: `foodpass_v2_db`
+- Servidor: `http://127.0.0.1:8000`
+
+## Regenerar el PDF
+
+```bash
+python PRUEBA_DE_INTEGRACION/generar_documentacion_pdf.py
+```
+
+Requiere `reportlab` y las capturas en `Evidencias/errores/`. Toma automáticamente el JSON más reciente de `resultados/` y de `PRUEBAS_INTEGRACION/`.
