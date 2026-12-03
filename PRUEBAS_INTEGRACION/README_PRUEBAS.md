@@ -3,9 +3,9 @@
 ## Ubicación
 
 - **Suite de regresión API / integración general:** `PRUEBAS_INTEGRACION/test_integracion_completa.php`
-- **Suite bidireccional Web/API/Móvil:** `PRUEBA_DE_INTEGRACION/pruebas_integracion_web_api_movil.php`
-- **Documentación PDF (pruebas, errores y capturas):** `PRUEBA_DE_INTEGRACION/Documentacion_Pruebas_y_Solucion_Errores_FoodPass.pdf`
-- **Informe con normas APA 7 (PDF):** `PRUEBA_DE_INTEGRACION/Documentacion_Pruebas_FoodPass_APA.pdf`
+- **Suite bidireccional Web/API/Móvil:** `PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/pruebas_integracion_web_api_movil.php`
+- **Documentación PDF (pruebas, errores y capturas):** `PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/Documentacion_Pruebas_y_Solucion_Errores_FoodPass.pdf`
+- **Informe con normas APA 7 (PDF):** `PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/Documentacion_Pruebas_FoodPass_APA.pdf`
 - **Informe con normas APA 7 (Word):** `PRUEBAS_INTEGRACION/Informe_APA_Pruebas_Integracion_FoodPass.docx`
 - **Base de datos unificada:** `database/foodpass_unificada_2.4.sql`
 
@@ -20,13 +20,13 @@
 
 ```bash
 php PRUEBAS_INTEGRACION/test_integracion_completa.php
-php PRUEBA_DE_INTEGRACION/pruebas_integracion_web_api_movil.php
+php PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/pruebas_integracion_web_api_movil.php
 ```
 
 Los resultados se guardan automáticamente en:
 
 - `PRUEBAS_INTEGRACION/resultados_integracion_*.json`
-- `PRUEBA_DE_INTEGRACION/resultados/resultados_bidireccional_*.json`
+- `PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/resultados/resultados_bidireccional_*.json`
 
 ## Cobertura
 
@@ -63,7 +63,7 @@ La suite bidireccional realiza login real en la Web con cookies y CSRF, envía f
 8. **ERR-08** — Fallback de contraseñas demo demasiado amplio → restringido a local/testing.
 
 El detalle completo, con capturas antes/después, está en:
-`PRUEBA_DE_INTEGRACION/Documentacion_Pruebas_y_Solucion_Errores_FoodPass.pdf`.
+`PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/Documentacion_Pruebas_y_Solucion_Errores_FoodPass.pdf`.
 
 ## Base de datos
 

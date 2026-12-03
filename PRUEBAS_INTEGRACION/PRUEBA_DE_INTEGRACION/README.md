@@ -16,11 +16,14 @@ Esta carpeta contiene la evidencia de la integración **Web ↔ API ↔ Móvil**
 | `generar_informe_apa_docx.py` | Script que regenera el informe APA en Word (`PRUEBAS_INTEGRACION/Informe_APA_Pruebas_Integracion_FoodPass.docx`). |
 | `Casos_de_Prueba.xlsx` | Matriz de casos de prueba. |
 | `Diagrama_de_Integracion.png` | Diagrama de la arquitectura Web/API/Móvil. |
+| `Registro_de_Errores_y_Soluciones.docx` | Registro de los hallazgos detectados durante la integración y su estado. |
+| `Informe_Prueba_de_Integracion.docx` | Informe de la prueba de integración Web/API/Móvil. |
+| `Resultados_de_Pruebas.pdf` | Resultados consolidados de la ejecución de las suites. |
 
 ## Ejecución
 
 ```bash
-php PRUEBA_DE_INTEGRACION/pruebas_integracion_web_api_movil.php
+php PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/pruebas_integracion_web_api_movil.php
 ```
 
 La suite:
@@ -44,9 +47,9 @@ La suite:
 ## Regenerar los documentos
 
 ```bash
-python PRUEBA_DE_INTEGRACION/generar_documentacion_pdf.py
-python PRUEBA_DE_INTEGRACION/generar_documentacion_pdf_apa.py
-python PRUEBA_DE_INTEGRACION/generar_informe_apa_docx.py
+python PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/generar_documentacion_pdf.py
+python PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/generar_documentacion_pdf_apa.py
+python PRUEBAS_INTEGRACION/PRUEBA_DE_INTEGRACION/generar_informe_apa_docx.py
 ```
 
 Requieren `reportlab`, `matplotlib`, `python-docx` y las capturas en `Evidencias/errores/`. Los scripts toman automáticamente el JSON más reciente de `resultados/` y de `PRUEBAS_INTEGRACION/`, por lo que el informe APA y el informe técnico siempre reflejan la última ejecución.
